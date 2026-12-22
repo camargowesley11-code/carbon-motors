@@ -375,7 +375,7 @@ function FarmaHome() {
             >
               Todos os Veículos
             </button>
-            {data.categories.map((cat) => (
+            {data.categories.filter((c, i, arr) => arr.findIndex((x) => x.name.trim().toLowerCase() === c.name.trim().toLowerCase()) === i).map((cat) => (
               <button
                 key={cat.id}
                 type="button"
