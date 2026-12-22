@@ -316,10 +316,10 @@ function FarmaAdmin() {
           const promoCents = it.promo ? parseBRLToCents(String(it.promo)) : null;
           if (!pCents) continue;
           try {
-            await authFetch("products", "POST", {
+            try { await authFetch("products", "POST", {
               name: String(it.name).trim(),
               description: String(it.description || "Oferta especial Carbon Motors").trim(),
-              category_id: newCat || adminData.data?.categories[0]?.id || null,
+              category_id: [newCat, adminData.data?.categories[0]?.id].find((id) => id && /^[0-9a-f-]{36}$/i.test(id)) || null,
               price_cents: pCents,
               promo_price_cents: promoCents && promoCents > 0 ? promoCents : null,
               image_url: imgCut,
@@ -391,7 +391,7 @@ function FarmaAdmin() {
       in_cylinder: true,
       sort_order: 1,
     }); const error = null;
-    toast.success("Produto adicionado!");
+    toast.success("Veículo adicionado com sucesso!"); } catch (err: any) { toast.error("Erro: " + (err?.message || "falha ao salvar")); return; }
     setNewName(""); setNewDesc("");
     setNewPrice("");
     setNewPromo("");
