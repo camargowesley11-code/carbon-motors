@@ -1,17 +1,21 @@
-const CAR_IMAGES: Record<string, string> = {
-  corolla: "https://pexels.com",
-  compass: "https://pexels.com",
-  nivus: "https://pexels.com",
-  s10: "https://pexels.com",
-  civic: "https://pexels.com",
-  creta: "https://pexels.com",
-};
+import type { Product } from "./store";
 
-export function resolveProductImage(url: string | null, name: string): string {
-  if (url && (url.startsWith("http") || url.startsWith("data:image"))) return url;
-  const norm = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  for (const [key, path] of Object.entries(CAR_IMAGES)) {
-    if (norm.includes(key)) return path;
+const CAR_PHOTOS: Array<[string[], string]> = [
+  [["corolla", "toyota"], "https://unsplash.com"],
+  [["compass", "jeep", "renegade"], "https://unsplash.com"],
+  [["nivus", "t-cross", "vw", "volkswagen", "polo", "golf"], "https://unsplash.com"],
+  [["civic", "honda", "hr-v"], "https://unsplash.com"],
+  [["s10", "hilux", "ranger", "amarok", "toro", "picape"], "https://unsplash.com"],
+];
+
+export function resolveProductImage(product: Pick<Product, "name" | "image_url">): string {
+  const url = (product.image_url || "").trim();
+  if (url.startsWith("data:image") || url.startsWith("http://") || url.startsWith("https://")) {
+    return url;
   }
-  return "https://pexels.com";
+  const lower = (product.name || "").toLowerCase();
+  for (const [keys, photo] of CAR_PHOTOS) {
+    if (keys.some((k) => lower.includes(k))) return photo;
+  }
+  return "https://unsplash.com";
 }

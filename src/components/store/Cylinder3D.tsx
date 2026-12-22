@@ -54,12 +54,12 @@ export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
     >
       {/* Luzes ambientais turquesa e rubi */}
       <div className="pointer-events-none absolute -top-20 left-1/2 h-56 w-96 -translate-x-1/2 transform-gpu rounded-full bg-[#F97316]/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-20 left-1/2 h-48 w-80 -translate-x-1/2 transform-gpu rounded-full bg-[#D91E36]/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-20 left-1/2 h-48 w-80 -translate-x-1/2 transform-gpu rounded-full bg-[#D97706]/15 blur-3xl" />
 
       <div className="relative z-10 mb-2 flex items-center justify-between px-2">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D91E36]/50 bg-[#D91E36]/15 px-3 py-0.5 text-[11px] font-black uppercase tracking-widest text-[#FF4D64]">
-            <span className="h-1.5 w-1.5 animate-ping rounded-full bg-[#D91E36]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D97706]/50 bg-[#D97706]/15 px-3 py-0.5 text-[11px] font-black uppercase tracking-widest text-[#FF4D64]">
+            <span className="h-1.5 w-1.5 animate-ping rounded-full bg-[#D97706]" />
             SHOWROOM INTERATIVO 360°
           </span>
           <h2 className="mt-1 text-xl font-black tracking-tight text-white sm:text-2xl">
@@ -118,7 +118,7 @@ export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
               >
                 <div className="relative h-44 w-full overflow-hidden rounded-xl bg-slate-900">
                   {promo && off > 0 && (
-                    <span className="absolute left-1.5 top-1.5 z-10 rounded-md bg-[#D91E36] px-2 py-0.5 text-[10px] font-black text-white shadow-md">
+                    <span className="absolute left-1.5 top-1.5 z-10 rounded-md bg-[#D97706] px-2 py-0.5 text-[10px] font-black text-white shadow-md">
                       -{off}% OFF
                     </span>
                   )}

@@ -30,6 +30,13 @@ export const Route = createFileRoute("/")({
 
 const cleanStr = (s?: string | null) => (s || "").replace(/\u00c3\u00a1/g, "?").replace(/\u00c3\u00a0/g, "?").replace(/\u00c3\u00a2/g, "?").replace(/\u00c3\u00a3/g, "?").replace(/\u00c3\u00a9/g, "?").replace(/\u00c3\u00aa/g, "?").replace(/\u00c3\u00ad/g, "?").replace(/\u00c3\u00b3/g, "?").replace(/\u00c3\u00b4/g, "?").replace(/\u00c3\u00b5/g, "?").replace(/\u00c3\u00ba/g, "?").replace(/\u00c3\u00a7/g, "?").replace(/\u00e2\u20ac\u201d/g, "?").replace(/\u00e2\u20ac\u201c/g, "?");
 
+const fixDbText = (s?: string | null) => (s || "")
+  .replace(/P\?tio/g, "P?tio")
+  .replace(/S\?b/g, "S?b")
+  .replace(/\?s /g, "?s ")
+  .replace(/ \? /g, " ? ")
+  .replace(/\uFFFD/g, "?");
+
 function FarmaHome() {
   const { data } = useSuspenseQuery(storefrontQuery);
   const [selectedUnitId, setSelectedUnitId] = useState<string>(data.units[0]?.id || "");
@@ -101,14 +108,14 @@ function FarmaHome() {
         backgroundSize: "24px 24px",
       }}
     >
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[340px] w-[680px] -translate-x-1/2 transform-gpu rounded-full bg-[#EA580C]/15 blur-3xl" />
-      <div className="pointer-events-none absolute right-0 top-[520px] h-[300px] w-[420px] transform-gpu rounded-full bg-[#D91E36]/10 blur-3xl" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[340px] w-[680px] -translate-x-1/2 transform-gpu rounded-full bg-[#F59E0B]/15 blur-3xl" />
+      <div className="pointer-events-none absolute right-0 top-[520px] h-[300px] w-[420px] transform-gpu rounded-full bg-[#D97706]/10 blur-3xl" />
 
-      <header className="relative z-10 border-b border-[#EA580C]/25 bg-[#080E18]/90 backdrop-blur-md">
+      <header className="relative z-10 border-b border-[#F59E0B]/25 bg-[#080E18]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#D91E36]/50 bg-[#D91E36]/15 shadow-[0_0_20px_rgba(217,30,54,0.3)]">
-              <BrandCross className="h-6 w-6 text-[#D91E36]" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#D97706]/50 bg-[#D97706]/15 shadow-[0_0_20px_rgba(217,30,54,0.3)]">
+              <BrandCross className="h-6 w-6 text-[#D97706]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -123,13 +130,13 @@ function FarmaHome() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2"><Link to="/admin" className="rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs font-bold text-slate-300 hover:border-[#EA580C]">Painel</Link><div className="hidden items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-300 sm:flex">
+          <div className="flex items-center gap-2"><Link to="/admin" className="rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs font-bold text-slate-300 hover:border-[#F59E0B]">Painel</Link><div className="hidden items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-300 sm:flex">
             <span>★ 4,9</span>
             <span className="text-slate-400">(410+ Google)</span></div></div>
         </div>
 
-        <div className="w-full overflow-hidden border-t border-[#EA580C]/30 bg-[#090A0D] py-2">
-          <div className="flex w-max animate-[marquee_26s_linear_infinite] whitespace-nowrap text-xs font-bold tracking-wider text-[#FB923C]">
+        <div className="w-full overflow-hidden border-t border-[#F59E0B]/30 bg-[#090A0D] py-2">
+          <div className="flex w-max animate-[marquee_26s_linear_infinite] whitespace-nowrap text-xs font-bold tracking-wider text-[#FBBF24]">
             <span className="mx-4">🚗 VEÍCULOS PERICIADOS COM LAUDO  •  💳 FINANCIAMENTO EM ATÉ 60X  •  🔄 ACEITAMOS SEU USADO NA TROCA  •  ⚡ APROVAÇÃO RÁPIDA  •  </span>
             <span className="mx-4">🚗 VEÍCULOS PERICIADOS COM LAUDO  •  💳 FINANCIAMENTO EM ATÉ 60X  •  🔄 ACEITAMOS SEU USADO NA TROCA  •  ⚡ APROVAÇÃO RÁPIDA  •  </span>
           </div>
@@ -138,10 +145,10 @@ function FarmaHome() {
 
       <main className="relative z-10 mx-auto max-w-5xl px-4 pt-6">
         {data.units.length > 0 && (
-          <div className="mb-5 rounded-2xl border border-[#EA580C]/30 bg-[#111318]/90 p-4 backdrop-blur-md">
+          <div className="mb-5 rounded-2xl border border-[#F59E0B]/30 bg-[#111318]/90 p-4 backdrop-blur-md">
             <div className="mb-2.5 flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#FB923C]">
-                <MapPin className="h-4 w-4 text-[#D91E36]" />
+              <span className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#FBBF24]">
+                <MapPin className="h-4 w-4 text-[#D97706]" />
                 Escolha a Loja / Consultor:
               </span>
               {unit && <span className="text-xs font-medium text-slate-400">{cleanStr(unit.hours)}</span>}
@@ -156,7 +163,7 @@ function FarmaHome() {
                     onClick={() => setSelectedUnitId(u.id)}
                     className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition ${
                       active
-                        ? "border-[#F97316] bg-[#EA580C]/20 text-white shadow-[0_0_20px_rgba(0,165,181,0.3)]"
+                        ? "border-[#F97316] bg-[#F59E0B]/20 text-white shadow-[0_0_20px_rgba(0,165,181,0.3)]"
                         : "border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700"
                     }`}
                   >
@@ -195,7 +202,7 @@ function FarmaHome() {
             href={consultLink || "#"}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-between rounded-2xl border-2 border-[#FF4D64] bg-gradient-to-r from-[#B81429] to-[#D91E36] p-4 text-white shadow-[0_0_25px_rgba(217,30,54,0.45)] transition hover:scale-[1.01]"
+            className="flex items-center justify-between rounded-2xl border-2 border-[#FF4D64] bg-gradient-to-r from-[#B81429] to-[#D97706] p-4 text-white shadow-[0_0_25px_rgba(217,30,54,0.45)] transition hover:scale-[1.01]"
           >
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15">
@@ -218,7 +225,7 @@ function FarmaHome() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar protetor solar, vitaminas, fraldas, dermocosméticos..."
+              placeholder="Buscar por marca, modelo ou ano (ex: Civic, Compass, S10)..."
               className="w-full rounded-2xl border border-slate-800 bg-[#111318] py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-[#F97316] focus:outline-none"
             />
           </div>
@@ -229,7 +236,7 @@ function FarmaHome() {
               onClick={() => setActiveCat("all")}
               className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition ${
                 activeCat === "all"
-                  ? "bg-[#EA580C] text-slate-950 shadow-[0_0_15px_rgba(0,165,181,0.5)]"
+                  ? "bg-[#F59E0B] text-slate-950 shadow-[0_0_15px_rgba(0,165,181,0.5)]"
                   : "border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700"
               }`}
             >
@@ -242,7 +249,7 @@ function FarmaHome() {
                 onClick={() => setActiveCat(cat.id)}
                 className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition ${
                   activeCat === cat.id
-                    ? "bg-[#EA580C] text-slate-950 shadow-[0_0_15px_rgba(0,165,181,0.5)]"
+                    ? "bg-[#F59E0B] text-slate-950 shadow-[0_0_15px_rgba(0,165,181,0.5)]"
                     : "border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700"
                 }`}
               >
@@ -259,18 +266,18 @@ function FarmaHome() {
             return (
               <div
                 key={product.id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-slate-800/90 bg-[#111318]/90 p-3.5 transition hover:border-[#EA580C]/60"
+                className="flex items-center justify-between gap-3 rounded-2xl border border-slate-800/90 bg-[#111318]/90 p-3.5 transition hover:border-[#F59E0B]/60"
               >
                 <div className="min-w-0 flex-1">
                   {promo && off > 0 && (
-                    <span className="mb-1 inline-block rounded bg-[#D91E36] px-2 py-0.5 text-[10px] font-black text-white">
+                    <span className="mb-1 inline-block rounded bg-[#D97706] px-2 py-0.5 text-[10px] font-black text-white">
                       -{off}% OFF
                     </span>
                   )}
                   <h3 className="line-clamp-1 text-sm font-bold text-white sm:text-base">{product.name}</h3>
                   <p className="mt-0.5 line-clamp-2 text-xs text-slate-400">{product.description}</p>
                   <div className="mt-2 flex items-baseline gap-2">
-                    <span className="text-base font-black text-[#FB923C]">{formatBRL(effectivePriceCents(product))}</span>
+                    <span className="text-base font-black text-[#FBBF24]">{formatBRL(effectivePriceCents(product))}</span>
                     {promo && <span className="text-xs text-slate-500 line-through">{formatBRL(product.price_cents)}</span>}
                   </div>
                 </div>
@@ -280,7 +287,7 @@ function FarmaHome() {
                   <button
                     type="button"
                     onClick={() => addToCart(product)}
-                    className="absolute bottom-1.5 right-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-[#EA580C] text-slate-950 shadow-lg transition hover:scale-110"
+                    className="absolute bottom-1.5 right-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-[#F59E0B] text-slate-950 shadow-lg transition hover:scale-110"
                     aria-label={`Adicionar ${product.name}`}
                   >
                     <Plus className="h-4 w-4 stroke-[3]" />
@@ -297,7 +304,7 @@ function FarmaHome() {
           <button
             type="button"
             onClick={() => setCheckoutOpen(true)}
-            className="flex w-full items-center justify-between rounded-2xl border border-amber-500/50 bg-gradient-to-r from-[#EA580C] to-[#F97316] px-5 py-4 text-slate-950 shadow-[0_0_30px_rgba(0,165,181,0.65)] transition hover:scale-[1.01]"
+            className="flex w-full items-center justify-between rounded-2xl border border-amber-500/50 bg-gradient-to-r from-[#F59E0B] to-[#F97316] px-5 py-4 text-slate-950 shadow-[0_0_30px_rgba(0,165,181,0.65)] transition hover:scale-[1.01]"
           >
             <div className="flex items-center gap-2.5">
               <ShoppingBag className="h-5 w-5 stroke-[2.5]" />
@@ -320,14 +327,14 @@ function FarmaHome() {
                 <div key={line.product.id} className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/70 p-2.5">
                   <div className="min-w-0 pr-2">
                     <p className="truncate text-xs font-bold text-white">{line.product.name}</p>
-                    <p className="text-xs font-semibold text-[#FB923C]">{formatBRL(effectivePriceCents(line.product) * line.quantity)}</p>
+                    <p className="text-xs font-semibold text-[#FBBF24]">{formatBRL(effectivePriceCents(line.product) * line.quantity)}</p>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <button type="button" onClick={() => changeQty(line.product.id, -1)} className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-700 text-sm font-bold">
                       {line.quantity === 1 ? <Trash2 className="h-3.5 w-3.5 text-rose-400" /> : "-"}
                     </button>
                     <span className="w-5 text-center text-xs font-bold">{line.quantity}</span>
-                    <button type="button" onClick={() => changeQty(line.product.id, 1)} className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EA580C] text-sm font-bold text-slate-950">
+                    <button type="button" onClick={() => changeQty(line.product.id, 1)} className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F59E0B] text-sm font-bold text-slate-950">
                       +
                     </button>
                   </div>
@@ -353,7 +360,7 @@ function FarmaHome() {
                       type="button"
                       onClick={() => setPayment(pm)}
                       className={`rounded-xl border py-2 text-xs font-bold ${
-                        payment === pm ? "border-[#F97316] bg-[#EA580C]/20 text-white" : "border-slate-800 bg-slate-900 text-slate-400"
+                        payment === pm ? "border-[#F97316] bg-[#F59E0B]/20 text-white" : "border-slate-800 bg-slate-900 text-slate-400"
                       }`}
                     >
                       {pm}
@@ -366,13 +373,13 @@ function FarmaHome() {
             <div className="border-t border-slate-800 pt-3">
               <div className="mb-3 flex items-center justify-between text-base font-black">
                 <span>Total:</span>
-                <span className="text-[#FB923C]">{formatBRL(totalValue)}</span>
+                <span className="text-[#FBBF24]">{formatBRL(totalValue)}</span>
               </div>
               <button
                 type="button"
                 disabled={!address.trim()}
                 onClick={sendOrder}
-                className="w-full rounded-xl bg-[#EA580C] py-3.5 text-sm font-black uppercase text-slate-950 shadow-[0_0_20px_rgba(0,165,181,0.5)] disabled:opacity-40"
+                className="w-full rounded-xl bg-[#F59E0B] py-3.5 text-sm font-black uppercase text-slate-950 shadow-[0_0_20px_rgba(0,165,181,0.5)] disabled:opacity-40"
               >
                 Enviar Pedido no WhatsApp →
               </button>

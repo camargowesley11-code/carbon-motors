@@ -409,9 +409,9 @@ function FarmaAdmin() {
   if (!sessionQuery.data) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#060A11] px-4 text-white">
-        <form onSubmit={handleAuth} className="w-full max-w-sm space-y-4 rounded-3xl border border-[#EA580C]/40 bg-[#111318] p-6 shadow-2xl">
+        <form onSubmit={handleAuth} className="w-full max-w-sm space-y-4 rounded-3xl border border-[#F59E0B]/40 bg-[#111318] p-6 shadow-2xl">
           <div className="flex items-center gap-3">
-            <BrandCross className="h-7 w-7 text-[#D91E36]" />
+            <BrandCross className="h-7 w-7 text-[#D97706]" />
             <div>
               <h1 className="text-lg font-black">Painel Carbon Motors</h1>
               <p className="text-xs text-slate-400">Gest?o das Unidades e Ofertas</p>
@@ -419,7 +419,7 @@ function FarmaAdmin() {
           </div>
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Seu e-mail" className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm" />
           <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Senha (m?n. 6 caracteres)" className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm" />
-          <button type="submit" className="w-full rounded-xl bg-[#EA580C] py-3 text-sm font-black text-slate-950">
+          <button type="submit" className="w-full rounded-xl bg-[#F59E0B] py-3 text-sm font-black text-slate-950">
             {isSignUp ? "Criar Conta Admin" : "Entrar no Painel"}
           </button>
           <button type="button" onClick={() => setIsSignUp(!isSignUp)} className="w-full text-center text-xs text-[#00D4E8] underline">
@@ -435,7 +435,7 @@ function FarmaAdmin() {
       <header className="border-b border-slate-800 bg-[#080E18] px-4 py-4">
         <div className="mx-auto flex max-w-4xl items-center justify-between">
           <div className="flex items-center gap-3">
-            <Link to="/" className="rounded-xl border border-slate-700 p-2 text-slate-300 hover:border-[#EA580C]">
+            <Link to="/" className="rounded-xl border border-slate-700 p-2 text-slate-300 hover:border-[#F59E0B]">
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <h1 className="text-lg font-black">Painel <span className="text-[#F97316]">Carbon Motors</span></h1>
@@ -456,7 +456,7 @@ function FarmaAdmin() {
             type="button"
             onClick={() => setTab("units")}
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black uppercase ${
-              tab === "units" ? "bg-[#EA580C] text-slate-950" : "border border-slate-800 bg-slate-900 text-slate-300"
+              tab === "units" ? "bg-[#F59E0B] text-slate-950" : "border border-slate-800 bg-slate-900 text-slate-300"
             }`}
           >
             <Store className="h-4 w-4" /> 3 Unidades & WhatsApp
@@ -465,7 +465,7 @@ function FarmaAdmin() {
             type="button"
             onClick={() => setTab("products")}
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black uppercase ${
-              tab === "products" ? "bg-[#EA580C] text-slate-950" : "border border-slate-800 bg-slate-900 text-slate-300"
+              tab === "products" ? "bg-[#F59E0B] text-slate-950" : "border border-slate-800 bg-slate-900 text-slate-300"
             }`}
           >
             <Tag className="h-4 w-4" /> Produtos & Cilindro 3D
@@ -511,7 +511,7 @@ function FarmaAdmin() {
         )}
         {tab === "products" && (
           <div className="space-y-6">
-            <form onSubmit={createProduct} className="space-y-3 rounded-2xl border border-[#EA580C]/40 bg-[#111318] p-4">
+            <form onSubmit={createProduct} className="space-y-3 rounded-2xl border border-[#F59E0B]/40 bg-[#111318] p-4">
               <p className="text-xs font-black uppercase tracking-wider text-[#00D4E8]">+ Cadastrar Nova Oferta</p>
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-3">
                 <div className="flex flex-wrap items-center gap-2">
@@ -544,17 +544,17 @@ function FarmaAdmin() {
                     href={"https://www.google" + ".com/search?tbm=isch&q=" + encodeURIComponent(newName.trim() + " fundo branco")}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-1 rounded-xl border border-[#EA580C]/50 bg-[#EA580C]/10 px-3 py-2 text-xs font-bold text-[#00D4E8] hover:bg-[#EA580C]/20"
+                    className="flex items-center gap-1 rounded-xl border border-[#F59E0B]/50 bg-[#F59E0B]/10 px-3 py-2 text-xs font-bold text-[#00D4E8] hover:bg-[#F59E0B]/20"
                   >
                     Foto Limpa
                   </a>
                 )}
-                <label className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-200 hover:border-[#EA580C]">
+                <label className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-200 hover:border-[#F59E0B]">
                   <ImagePlus className="h-4 w-4 text-[#00D4E8]" />
                   <span>Escolher Foto</span>
                   <input type="file" accept="image/*" className="hidden" onChange={(e) => handleFileImage(e.target.files?.[0], setNewImage)} />
                 </label>
-                <button type="submit" className="flex items-center justify-center gap-1 rounded-xl bg-[#EA580C] px-5 py-2 text-xs font-black uppercase text-slate-950">
+                <button type="submit" className="flex items-center justify-center gap-1 rounded-xl bg-[#F59E0B] px-5 py-2 text-xs font-black uppercase text-slate-950">
                   <Plus className="h-4 w-4" /> Adicionar
                 </button>
               </div>
@@ -581,7 +581,7 @@ function FarmaAdmin() {
                       <Switch checked={p.is_active} onCheckedChange={(is_active) => updateProduct.mutate({ id: p.id, patch: { is_active } })} />
                       Ativo
                     </label>
-                    <button type="button" onClick={() => openEdit(p)} title="Editar oferta e foto" className="rounded-lg border border-slate-700 bg-slate-900 p-2 text-[#00D4E8] hover:border-[#EA580C]">
+                    <button type="button" onClick={() => openEdit(p)} title="Editar oferta e foto" className="rounded-lg border border-slate-700 bg-slate-900 p-2 text-[#00D4E8] hover:border-[#F59E0B]">
                       <Pencil className="h-4 w-4" />
                     </button>
                     <button type="button" onClick={async () => { await authFetch(`products?id=eq.${p.id}`, "DELETE"); qc.invalidateQueries({ queryKey: ["admin-farma-data"] }); qc.invalidateQueries({ queryKey: ["storefront"] }); }} className="p-1 text-rose-400 hover:text-rose-300">
@@ -597,7 +597,7 @@ function FarmaAdmin() {
 
       {editing && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-          <form onSubmit={saveEdit} className="w-full max-w-md space-y-4 rounded-3xl border border-[#EA580C]/50 bg-[#111318] p-6 shadow-2xl">
+          <form onSubmit={saveEdit} className="w-full max-w-md space-y-4 rounded-3xl border border-[#F59E0B]/50 bg-[#111318] p-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-black text-white">Editar Oferta & Imagem</h2>
               <button type="button" onClick={() => setEditing(null)} className="text-slate-400 hover:text-white"><X className="h-5 w-5" /></button>
@@ -605,7 +605,7 @@ function FarmaAdmin() {
             <div className="flex items-center gap-3">
               <img src={resolveProductImage(editImage || null, editName)} alt={editName} className="h-16 w-16 rounded-xl border border-slate-700 object-contain bg-slate-900/80 p-1" />
               <div className="flex-1 space-y-1.5">
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#EA580C]/50 bg-[#EA580C]/15 px-3 py-1.5 text-xs font-bold text-[#00D4E8]">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#F59E0B]/50 bg-[#F59E0B]/15 px-3 py-1.5 text-xs font-bold text-[#00D4E8]">
                   <ImagePlus className="h-3.5 w-3.5" /> Trocar Foto (Celular/PC)
                   <input type="file" accept="image/*" className="hidden" onChange={(e) => handleFileImage(e.target.files?.[0], setEditImage)} />
                 </label>
@@ -632,7 +632,7 @@ function FarmaAdmin() {
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <button type="button" onClick={() => setEditing(null)} className="rounded-xl border border-slate-700 px-4 py-2 text-xs font-bold">Cancelar</button>
-              <button type="submit" disabled={updateProduct.isPending} className="rounded-xl bg-[#EA580C] px-5 py-2 text-xs font-black uppercase text-slate-950">Salvar Altera??es</button>
+              <button type="submit" disabled={updateProduct.isPending} className="rounded-xl bg-[#F59E0B] px-5 py-2 text-xs font-black uppercase text-slate-950">Salvar Altera??es</button>
             </div>
           </form>
         </div>

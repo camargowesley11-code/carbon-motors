@@ -183,7 +183,7 @@ function PlanosComerciais() {
       `}</style>
 
       <div
-        className="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-[#EA580C]/20 blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-[#F59E0B]/20 blur-3xl"
         style={{ animation: "floatGlow1 11s ease-in-out infinite" }}
       />
       <div
@@ -196,14 +196,14 @@ function PlanosComerciais() {
             <input type="text" value={clientName} onChange={(e) => setClientName(e.target.value)} placeholder="Nome do Cliente / Loja..." className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white" />
             <input type="text" value={clientPhone} onChange={(e) => setClientPhone(e.target.value)} placeholder="WhatsApp (47)..." className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white" />
           </div>
-          <button type="button" onClick={() => setHidePrices(!hidePrices)} className="flex items-center gap-1.5 rounded-xl border border-[#EA580C]/40 bg-[#EA580C]/15 px-3 py-1.5 text-xs font-bold text-[#00D4E8]">
+          <button type="button" onClick={() => setHidePrices(!hidePrices)} className="flex items-center gap-1.5 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-3 py-1.5 text-xs font-bold text-[#00D4E8]">
             {hidePrices ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
             {hidePrices ? "Mostrar Valores" : "Ocultar Valores"}
           </button>
         </div>
 
         <div className="mb-8 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EA580C]/40 bg-[#EA580C]/10 px-3.5 py-1 text-xs font-black uppercase tracking-widest text-[#00D4E8]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-3.5 py-1 text-xs font-black uppercase tracking-widest text-[#00D4E8]">
             <Sparkles className="h-3.5 w-3.5" /> Soluções Digitais & Automação Local
           </span>
           <h1 className="mt-2 text-2xl font-black tracking-tight text-white sm:text-4xl">
@@ -247,7 +247,7 @@ function PlanosComerciais() {
             <div className="pointer-events-none absolute -inset-[2.5px] -z-20 overflow-hidden rounded-[26px]"><div className="absolute -inset-[120%] bg-[conic-gradient(from_0deg,transparent_0%,transparent_65%,#00D4E8_82%,#38BDF8_94%,transparent_100%)]" style={{ animation: "borderSpin 3.2s linear infinite" }} /></div><div className="pointer-events-none absolute inset-0 -z-10 rounded-3xl bg-[#0C182B]" />
             <span className="absolute -top-3.5 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#0099A8] to-[#00D4E8] px-4 py-1 text-[11px] font-black uppercase text-slate-950 shadow-[0_0_18px_rgba(0,212,232,0.75)]">★ Mais Vendido — Loja Única</span>
             <div>
-              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl border border-[#F97316]/50 bg-[#EA580C]/20 text-[#00D4E8]"><Smartphone className="h-5 w-5" /></div>
+              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl border border-[#F97316]/50 bg-[#F59E0B]/20 text-[#00D4E8]"><Smartphone className="h-5 w-5" /></div>
               <h2 className="text-lg font-black text-white">Combo Pro Local</h2>
               <p className="text-xs font-semibold uppercase tracking-wider text-[#00D4E8]">Plataforma + Kit NFC</p>
               <ul className="mt-4 space-y-2.5 text-sm text-slate-200">
@@ -257,12 +257,12 @@ function PlanosComerciais() {
               </ul>
               {renderExtrasBox("pro", "bg-[#F97316]")}
             </div>
-            <div className="mt-5 border-t border-[#EA580C]/30 pt-4">
+            <div className="mt-5 border-t border-[#F59E0B]/30 pt-4">
               <div className="flex items-center justify-between text-[11px] font-bold uppercase text-slate-400">
                 <span>Total Implantação</span>
                 {cPro.saved > 0 && <span className="text-emerald-400">Economia: R$ {fmtBRL(cPro.saved)}</span>}
               </div>
-              <div className="mt-1 flex items-center justify-between gap-2 rounded-xl border border-[#EA580C]/50 bg-slate-950 px-3 py-2">
+              <div className="mt-1 flex items-center justify-between gap-2 rounded-xl border border-[#F59E0B]/50 bg-slate-950 px-3 py-2">
                 <div className="flex items-center gap-1">
                   <span className="text-xs font-bold text-slate-400">Base R$</span>
                   <input type="text" value={hidePrices ? "" : proPrice} onChange={(e) => { setHidePrices(false); setProPrice(e.target.value); }} className="w-20 bg-transparent text-sm font-bold text-slate-300 focus:outline-none" />
