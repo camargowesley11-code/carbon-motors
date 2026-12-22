@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0B1324"/>
+        <stop offset="100%" stop-color="#060A12"/>
+      </linearGradient>
+      <radialGradient id="glow" cx="50%" cy="42%" r="48%">
+        <stop offset="0%" stop-color="#00A5B5" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="400" fill="url(#g)"/>
+    <circle cx="200" cy="160" r="145" fill="url(#glow)"/>
+    <rect x="70" y="45" width="260" height="270" rx="34" fill="#0F1B33" stroke="#00A5B5" stroke-width="4" stroke-opacity="0.85"/>
+    <rect x="172" y="95" width="56" height="82" rx="14" fill="#00A5B5" fill-opacity="0.25" stroke="#00D4E8" stroke-width="4"/><rect x="186" y="78" width="28" height="17" rx="4" fill="#00D4E8"/><circle cx="200" cy="136" r="14" fill="none" stroke="#FBBF24" stroke-width="3.5"/>
+    <text x="200" y="232" font-family="sans-serif" font-weight="900" font-size="23" fill="#FFFFFF" text-anchor="middle">FPS 50</text>
+    <text x="200" y="260" font-family="sans-serif" font-weight="700" font-size="13" fill="#00A5B5" text-anchor="middle">PROTETOR SOLAR</text>
+  </svg>

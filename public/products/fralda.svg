@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0B1324"/>
+        <stop offset="100%" stop-color="#060A12"/>
+      </linearGradient>
+      <radialGradient id="glow" cx="50%" cy="42%" r="48%">
+        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="400" fill="url(#g)"/>
+    <circle cx="200" cy="160" r="145" fill="url(#glow)"/>
+    <rect x="70" y="45" width="260" height="270" rx="34" fill="#0F1B33" stroke="#38BDF8" stroke-width="4" stroke-opacity="0.85"/>
+    <path d="M164 104h72l-8 56c-18 10-38 10-56 0l-8-56z" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="4" stroke-linejoin="round"/><path d="M164 120h72" stroke="#38BDF8" stroke-width="3"/>
+    <text x="200" y="232" font-family="sans-serif" font-weight="900" font-size="23" fill="#FFFFFF" text-anchor="middle">FRALDA G</text>
+    <text x="200" y="260" font-family="sans-serif" font-weight="700" font-size="13" fill="#38BDF8" text-anchor="middle">60 UNIDADES</text>
+  </svg>

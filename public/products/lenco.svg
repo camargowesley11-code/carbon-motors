@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0B1324"/>
+        <stop offset="100%" stop-color="#060A12"/>
+      </linearGradient>
+      <radialGradient id="glow" cx="50%" cy="42%" r="48%">
+        <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#0F766E" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="400" fill="url(#g)"/>
+    <circle cx="200" cy="160" r="145" fill="url(#glow)"/>
+    <rect x="70" y="45" width="260" height="270" rx="34" fill="#0F1B33" stroke="#2DD4BF" stroke-width="4" stroke-opacity="0.85"/>
+    <rect x="162" y="108" width="76" height="48" rx="10" fill="#2DD4BF" fill-opacity="0.25" stroke="#2DD4BF" stroke-width="4"/><path d="M185 108c0-14 30-14 30 0" stroke="#FFFFFF" stroke-width="3.5" fill="none"/>
+    <text x="200" y="232" font-family="sans-serif" font-weight="900" font-size="23" fill="#FFFFFF" text-anchor="middle">LENCOS</text>
+    <text x="200" y="260" font-family="sans-serif" font-weight="700" font-size="13" fill="#2DD4BF" text-anchor="middle">UMEDECIDOS</text>
+  </svg>

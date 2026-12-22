@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0B1324"/>
+        <stop offset="100%" stop-color="#060A12"/>
+      </linearGradient>
+      <radialGradient id="glow" cx="50%" cy="42%" r="48%">
+        <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#0E7490" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="400" fill="url(#g)"/>
+    <circle cx="200" cy="160" r="145" fill="url(#glow)"/>
+    <rect x="70" y="45" width="260" height="270" rx="34" fill="#0F1B33" stroke="#06B6D4" stroke-width="4" stroke-opacity="0.85"/>
+    <ellipse cx="200" cy="135" rx="22" ry="34" transform="rotate(-25 200 135)" fill="#06B6D4" fill-opacity="0.35" stroke="#22D3EE" stroke-width="4"/><path d="M188 124c6-8 16-8 22 0" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <text x="200" y="232" font-family="sans-serif" font-weight="900" font-size="23" fill="#FFFFFF" text-anchor="middle">OMEGA 3</text>
+    <text x="200" y="260" font-family="sans-serif" font-weight="700" font-size="13" fill="#06B6D4" text-anchor="middle">1000MG CAPSULAS</text>
+  </svg>

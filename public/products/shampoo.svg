@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0B1324"/>
+        <stop offset="100%" stop-color="#060A12"/>
+      </linearGradient>
+      <radialGradient id="glow" cx="50%" cy="42%" r="48%">
+        <stop offset="0%" stop-color="#34D399" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="400" height="400" fill="url(#g)"/>
+    <circle cx="200" cy="160" r="145" fill="url(#glow)"/>
+    <rect x="70" y="45" width="260" height="270" rx="34" fill="#0F1B33" stroke="#34D399" stroke-width="4" stroke-opacity="0.85"/>
+    <rect x="176" y="96" width="48" height="80" rx="16" fill="#34D399" fill-opacity="0.25" stroke="#34D399" stroke-width="4"/><rect x="188" y="80" width="24" height="16" rx="4" fill="#34D399"/>
+    <text x="200" y="232" font-family="sans-serif" font-weight="900" font-size="23" fill="#FFFFFF" text-anchor="middle">SHAMPOO</text>
+    <text x="200" y="260" font-family="sans-serif" font-weight="700" font-size="13" fill="#34D399" text-anchor="middle">DERMOCOSMETICO</text>
+  </svg>
