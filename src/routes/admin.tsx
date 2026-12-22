@@ -517,7 +517,7 @@ function FarmaAdmin() {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs text-slate-400">Hor?rio de Atendimento</label>
+                    <label className="mb-1 block text-xs text-slate-400">Horário de Atendimento</label>
                     <input
                       defaultValue={u.hours}
                       onBlur={(e) => e.target.value !== u.hours && updateUnit.mutate({ id: u.id, patch: { hours: e.target.value } })}
