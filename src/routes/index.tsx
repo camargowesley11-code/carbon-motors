@@ -156,12 +156,12 @@ function FarmaHome() {
                     }`}
                   >
                     <span className={`h-2 w-2 rounded-full ${u.is_open ? "bg-emerald-400" : "bg-rose-500"}`} />
-                    {cleanText(u.name)}
+                    {cleanStr(u.name)}
                   </button>
                 );
               })}
             </div>
-            {unit && <span className="text-[11px] font-medium text-zinc-400">{cleanText(unit.hours)}</span>}
+            {unit && <span className="text-[11px] font-medium text-zinc-400">{cleanStr(unit.hours)}</span>}
           </div>
         )}
         <Cylinder3D products={cylinderItems} onAdd={addToCart} />
