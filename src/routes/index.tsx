@@ -104,7 +104,7 @@ function FarmaHome() {
     <div
       className="relative min-h-screen overflow-x-hidden bg-[#0A0B0D] pb-28 text-slate-100"
       style={{
-        backgroundImage: "radial-gradient(rgba(245, 158, 11, 0.16) 1px, transparent 1px)",
+        backgroundImage: "repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 8px)",
         backgroundSize: "24px 24px",
       }}
     >
@@ -282,7 +282,7 @@ function FarmaHome() {
                   </div>
                 </div>
 
-                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-slate-900">
+                <div className="relative h-24 w-36 shrink-0 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
                   <img src={resolveProductImage(product.image_url, product.name)} alt={product.name} className="h-full w-full object-cover" />
                   <button
                     type="button"

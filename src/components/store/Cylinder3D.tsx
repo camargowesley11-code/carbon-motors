@@ -1,159 +1,135 @@
-﻿import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
-import { discountPercent, effectivePriceCents, formatBRL, hasPromo, type Product } from "@/lib/store";
+import { useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight, Gauge, Plus, ShieldCheck } from "lucide-react";
 import { resolveProductImage } from "@/lib/product-images";
+import { discountPercent, effectivePriceCents, formatBRL, hasPromo, type Product } from "@/lib/store";
 
 interface Cylinder3DProps {
   products: Product[];
   onAdd: (product: Product) => void;
 }
 
-
-const resolveCarImage = (name: string, url?: string | null) => {
-  if (url && (url.startsWith("data:image") || url.startsWith("http"))) return url;
-  const n = name.toLowerCase();
-  if (n.includes("corolla")) return "https://unsplash.com";
-  if (n.includes("compass") || n.includes("jeep")) return "https://unsplash.com";
-  if (n.includes("nivus") || n.includes("vw") || n.includes("t-cross")) return "https://unsplash.com";
-  if (n.includes("civic") || n.includes("honda")) return "https://unsplash.com";
-  if (n.includes("s10") || n.includes("hilux") || n.includes("ranger")) return "https://unsplash.com";
-  return "https://unsplash.com";
-};
-
 export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
-  // Garante pelo menos 10 cards no anel para fechar o cilindro 360° sem espaços vazios
-  const items =
-    products.length >= 8
-      ? products.slice(0, 10)
-      : [...products, ...products, ...products].slice(0, 10);
-
   const [angle, setAngle] = useState(0);
   const [paused, setPaused] = useState(false);
 
+  const items = products.slice(0, 8);
   const count = Math.max(items.length, 1);
   const step = 360 / count;
-  const radius = 235;
+  const radius = count <= 4 ? 220 : 285;
 
   useEffect(() => {
     if (paused || items.length <= 1) return;
-    const timer = setInterval(() => {
-      setAngle((prev) => prev - 0.3);
-    }, 20);
-    return () => clearInterval(timer);
+    const id = setInterval(() => setAngle((a) => a - 0.35), 25);
+    return () => clearInterval(id);
   }, [paused, items.length]);
 
-  if (products.length === 0) return null;
+  if (items.length === 0) return null;
 
   return (
-    <div
-      className="relative my-8 overflow-hidden rounded-3xl border border-[#F59E0B]/35 bg-[#080E17]/90 px-4 py-8 shadow-[0_0_40px_rgba(0,165,181,0.15)]"
+    <section
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      onTouchStart={() => setPaused(true)}
-      onTouchEnd={() => setTimeout(() => setPaused(false), 2500)}
+      className="relative my-5 overflow-hidden rounded-3xl border border-amber-500/25 bg-gradient-to-b from-[#14161D] via-[#0E1015] to-[#0A0B0E] px-4 py-6 shadow-[0_20px_60px_rgba(0,0,0,0.75)]"
     >
-      {/* Luzes ambientais turquesa e rubi */}
-      <div className="pointer-events-none absolute -top-20 left-1/2 h-56 w-96 -translate-x-1/2 transform-gpu rounded-full bg-[#F59E0B]/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-20 left-1/2 h-48 w-80 -translate-x-1/2 transform-gpu rounded-full bg-[#D97706]/15 blur-3xl" />
-
-      <div className="relative z-10 mb-2 flex items-center justify-between px-2">
+      <div className="mb-4 flex items-center justify-between">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D97706]/50 bg-[#D97706]/15 px-3 py-0.5 text-[11px] font-black uppercase tracking-widest text-[#FF4D64]">
-            <span className="h-1.5 w-1.5 animate-ping rounded-full bg-[#D97706]" />
-            SHOWROOM INTERATIVO 360°
-          </span>
-          <h2 className="mt-1 text-xl font-black tracking-tight text-white sm:text-2xl">
-            Destaques da Semana <span className="text-[#F59E0B]">Carbon Motors</span>
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest text-amber-400">
+              <Gauge className="h-3 w-3" /> Showroom 360°
+            </span>
+            <span className="text-[11px] font-semibold text-zinc-400">Estoque Selecionado</span>
+          </div>
+          <h2 className="mt-1 text-lg font-black tracking-tight text-white sm:text-xl">
+            Destaques em <span className="text-amber-400">Exposição</span>
           </h2>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex items-center gap-2">
           <button
             type="button"
-            aria-label="Girar esquerda"
             onClick={() => setAngle((a) => a + step)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B] transition hover:bg-[#F59E0B] hover:text-slate-950"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900/90 text-zinc-200 transition hover:border-amber-500 hover:text-amber-400"
+            aria-label="Anterior"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft className="h-4 w-4" />
           </button>
           <button
             type="button"
-            aria-label="Girar direita"
             onClick={() => setAngle((a) => a - step)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B] transition hover:bg-[#F59E0B] hover:text-slate-950"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900/90 text-zinc-200 transition hover:border-amber-500 hover:text-amber-400"
+            aria-label="Próximo"
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight className="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      {/* Palco 3D com visão contínua de 360 graus */}
-      <div className="relative mx-auto flex h-[315px] w-full items-start justify-center pt-1" style={{ perspective: "2200px" }}>
+      <div className="relative mx-auto flex h-[310px] w-full items-center justify-center" style={{ perspective: "1100px" }}>
         <div
-          className="relative h-[290px] w-[142px]"
+          className="relative h-[275px] w-[225px] transition-transform duration-300 ease-out"
           style={{
             transformStyle: "preserve-3d",
-            transform: `rotateX(-7deg) rotateY(${angle}deg)`,
+            transform: `rotateY(${angle}deg)`,
           }}
         >
-          {items.map((product, idx) => {
-            const itemAngle = idx * step;
-            // Calcula o quão de frente ou de costas o card está para ajustar profundidade visual suave
-            const rad = ((itemAngle + angle) * Math.PI) / 180;
-            const depth = Math.cos(rad); // 1 = bem na frente, -1 = bem atrás
-            const isFront = depth > -0.15;
-
+          {items.map((product, i) => {
             const promo = hasPromo(product);
             const off = discountPercent(product);
+            const finalCents = effectivePriceCents(product);
+            const parcela60x = Math.round((finalCents * 0.7) / 48);
 
             return (
               <div
-                key={`${product.id}-${idx}`}
-                className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-[#F59E0B]/60 bg-[#0C1524]/90 p-3 shadow-[0_0_25px_rgba(0,165,181,0.28)] backdrop-blur-md transition-opacity duration-150"
+                key={product.id}
+                className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-700/80 bg-[#151821] p-2.5 shadow-[0_12px_35px_rgba(0,0,0,0.85)]"
                 style={{
-                  transform: `rotateY(${itemAngle}deg) translateZ(${radius}px)`,
-                  opacity: isFront ? 1 : 0.22,
-                  pointerEvents: isFront ? "auto" : "none",
+                  transform: `rotateY(${i * step}deg) translateZ(${radius}px)`,
+                  backfaceVisibility: "hidden",
                 }}
               >
-                <div className="relative h-44 w-full overflow-hidden rounded-xl bg-slate-900">
-                  {promo && off > 0 && (
-                    <span className="absolute left-1.5 top-1.5 z-10 rounded-md bg-[#D97706] px-2 py-0.5 text-[10px] font-black text-white shadow-md">
-                      -{off}% OFF
+                <div className="relative h-32 w-full overflow-hidden rounded-xl bg-zinc-900">
+                  <img
+                    src={resolveProductImage(product.image_url, product.name)}
+                    alt={product.name}
+                    className="h-full w-full object-cover"
+                  />
+                  {promo && off > 0 ? (
+                    <span className="absolute left-2 top-2 rounded-md bg-amber-500 px-2 py-0.5 text-[10px] font-black text-zinc-950 shadow">
+                      -{off}% FEIRÃO
+                    </span>
+                  ) : (
+                    <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-md bg-zinc-950/80 px-2 py-0.5 text-[10px] font-bold text-emerald-400 backdrop-blur">
+                      <ShieldCheck className="h-3 w-3" /> Laudo OK
                     </span>
                   )}
-                  <img
-                    src={resolveCarImage(product.name, product.image_url)}
-                    alt={product.name}
-                    className={product.image_url?.startsWith("data:image") ? "h-full w-full object-cover" : "h-full w-full object-cover"}
-                  />
                 </div>
 
-                <div className="mt-2">
-                  <p className="line-clamp-2 text-xs font-bold leading-snug text-white">{product.name}</p>
-                  <div className="mt-1.5 flex items-end justify-between gap-1">
-                    <div>
-                      {promo && (
-                        <p className="text-[10px] text-slate-400 line-through">{formatBRL(product.price_cents)}</p>
-                      )}
-                      <p className="text-sm font-black text-[#F59E0B]">{formatBRL(effectivePriceCents(product))}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onAdd(product)}
-                      className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F59E0B] text-slate-950 shadow-[0_0_12px_rgba(0,165,181,0.7)] transition hover:scale-110"
-                      aria-label={`Adicionar ${product.name}`}
-                    >
-                      <Plus className="h-4 w-4 stroke-[3]" />
-                    </button>
+                <div className="mt-2 flex-1">
+                  <h3 className="line-clamp-1 text-xs font-extrabold text-white">{product.name}</h3>
+                  <p className="mt-0.5 line-clamp-1 text-[10px] text-zinc-400">{product.description}</p>
+                </div>
+
+                <div className="mt-1.5 flex items-end justify-between border-t border-zinc-800 pt-2">
+                  <div>
+                    <p className="text-[10px] font-semibold text-zinc-400">
+                      ou 48x <span className="text-zinc-200">{formatBRL(parcela60x)}</span>
+                    </p>
+                    <p className="text-sm font-black text-amber-400">{formatBRL(finalCents)}</p>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => onAdd(product)}
+                    className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500 text-zinc-950 shadow transition hover:scale-105"
+                    aria-label={`Tenho interesse em ${product.name}`}
+                  >
+                    <Plus className="h-4 w-4 stroke-[3]" />
+                  </button>
                 </div>
               </div>
             );
           })}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
-
