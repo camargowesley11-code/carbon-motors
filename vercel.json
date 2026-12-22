@@ -1,8 +1,6 @@
 {
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/"
-    }
-  ]
+  "$schema": "https://vercel.sh",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": ".output/public"
 }
