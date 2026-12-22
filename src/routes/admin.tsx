@@ -377,7 +377,7 @@ function FarmaAdmin() {
   const createProduct = async (e: React.FormEvent) => {
     e.preventDefault();
     const pCents = parseBRLToCents(newPrice);
-    if (!newName.trim() || !pCents) return toast.error("Preencha nome e pre?o v?lido.");
+    if (!newName.trim() || !pCents) return toast.error("Preencha o modelo e um valor válido.");
     const promoCents = newPromo.trim() ? parseBRLToCents(newPromo) : null;
     await authFetch("products", "POST", {
       name: newName.trim(),
@@ -553,7 +553,7 @@ function FarmaAdmin() {
               </div>
               <div className="grid gap-3 sm:grid-cols-4">
                 <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Modelo / Versão (ex: Honda Civic Touring 1.5)" className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm sm:col-span-2" />
-                <input value={newPrice} onChange={(e) => setNewPrice(e.target.value)} placeholder="Preço normal (ex: 49,90)" className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
+                <input value={newPrice} onChange={(e) => setNewPrice(e.target.value)} placeholder="Valor Tabela (ex: 45900,00)" className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
                 <input value={newPromo} onChange={(e) => setNewPromo(e.target.value)} placeholder="Valor Feirão (opcional)" className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
               </div>
               <div className="flex flex-wrap items-center gap-3">
