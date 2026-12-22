@@ -58,10 +58,10 @@ export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
           <span className="mr-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-xs font-extrabold text-amber-400">
             0{active + 1} / 0{items.length}
           </span>
-          <button type="button" onClick={prev} className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-200 transition hover:border-amber-400 hover:text-amber-400 active:scale-95">
+          <button type="button" onClick={prev} className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-200 transition hover:border-amber-400 hover:text-amber-400 hover:shadow-[0_0_18px_rgba(245,158,11,0.45)] active:scale-95">
             <ChevronLeft className="h-5 w-5" />
           </button>
-          <button type="button" onClick={next} className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-200 transition hover:border-amber-400 hover:text-amber-400 active:scale-95">
+          <button type="button" onClick={next} className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-200 transition hover:border-amber-400 hover:text-amber-400 hover:shadow-[0_0_18px_rgba(245,158,11,0.45)] active:scale-95">
             <ChevronRight className="h-5 w-5" />
           </button>
         </div>
@@ -126,7 +126,7 @@ export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
             </div>
 
             <div className="mt-4 border-t border-zinc-800 pt-4">
-              <button type="button" onClick={() => onAdd(current)} className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 px-4 py-3 text-xs font-black uppercase text-zinc-950 shadow-[0_0_25px_rgba(245,158,11,0.4)] transition hover:brightness-110 active:scale-95">
+              <button type="button" onClick={() => onAdd(current)} className="flex w-full items-center justify-center gap-2 rounded-xl btn-futuristic bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 px-4 py-3 text-xs font-black uppercase text-zinc-950 shadow-[0_0_25px_rgba(245,158,11,0.4)] transition hover:brightness-110 active:scale-95">
                 <Plus className="h-4 w-4 stroke-[3]" /> Enviar Proposta / Test-Drive
               </button>
             </div>

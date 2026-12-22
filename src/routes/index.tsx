@@ -288,19 +288,19 @@ function FarmaHome() {
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-2 lg:w-80 shrink-0">
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-3 text-center">
+              <div className="stat-card-live rounded-2xl border border-zinc-800 bg-zinc-900/80 p-3 text-center cursor-default">
                 <p className="text-lg font-black text-amber-400">+480</p>
                 <p className="text-[11px] text-zinc-400">Carros Entregues</p>
               </div>
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-3 text-center">
+              <div className="stat-card-live rounded-2xl border border-zinc-800 bg-zinc-900/80 p-3 text-center cursor-default">
                 <p className="text-lg font-black text-emerald-400">100%</p>
                 <p className="text-[11px] text-zinc-400">Laudo Cautelar</p>
               </div>
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-3 text-center">
+              <div className="stat-card-live rounded-2xl border border-zinc-800 bg-zinc-900/80 p-3 text-center cursor-default">
                 <p className="text-lg font-black text-amber-400">Até 60x</p>
                 <p className="text-[11px] text-zinc-400">Parcelamento</p>
               </div>
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-3 text-center">
+              <div className="stat-card-live rounded-2xl border border-zinc-800 bg-zinc-900/80 p-3 text-center cursor-default">
                 <p className="text-lg font-black text-white">1 Ano</p>
                 <p className="text-[11px] text-zinc-400">Garantia Total</p>
               </div>
@@ -321,7 +321,7 @@ function FarmaHome() {
                     onClick={() => setSelectedUnitId(u.id)}
                     className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold transition ${
                       active
-                        ? "bg-amber-500 text-zinc-950 shadow-[0_0_14px_rgba(245,158,11,0.35)]"
+                        ? "btn-futuristic bg-amber-500 text-zinc-950"
                         : "border border-zinc-700/80 bg-zinc-900 text-zinc-300 hover:border-amber-500/50"
                     }`}
                   >
