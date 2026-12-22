@@ -321,7 +321,7 @@ function FarmaHome() {
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-bold text-zinc-300">Veículo na troca ou cidade *</label>
-                  <input type="text" value={tradeInfo} onChange={(e) => setTradeInfo(e.target.value)} placeholder="Ex: Tenho Onix 2020 na troca / Papanduva" className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm text-white" />
+                  <input type="text" value={address} onChange={(e) => setTradeInfo(e.target.value)} placeholder="Ex: Tenho Onix 2020 na troca / Papanduva" className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm text-white" />
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-bold text-zinc-300">Condição Pretendida</label>
@@ -350,8 +350,8 @@ function FarmaHome() {
               </div>
               <button
                 type="button"
-                disabled={!tradeInfo.trim()}
-                onClick={sendProposal}
+                disabled={!address.trim()}
+                onClick={sendOrder}
                 className="w-full rounded-xl bg-amber-500 py-3.5 text-sm font-black uppercase text-zinc-950 shadow-[0_0_20px_rgba(245,158,11,0.4)] disabled:opacity-40"
               >
                 Enviar Proposta no WhatsApp →
