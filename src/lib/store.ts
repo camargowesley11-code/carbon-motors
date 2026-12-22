@@ -85,7 +85,7 @@ export function buildOrderMessage(input: {
       `â€¢ ${l.quantity}x ${l.product.name} ? ${formatBRL(effectivePriceCents(l.product) * l.quantity)}`,
   );
   const out = [
-    "*Novo pedido ? AC Farma*",
+    "*Nova Proposta de Veículo ? AC Farma*",
     `Unidade: ${input.unitName}`,
     "",
     "*Itens:*",

@@ -118,10 +118,10 @@ function FarmaHome() {
   };
 
   const rxLink = unit
-    ? whatsappUrl(unit.whatsapp, `Olá! Gostaria de enviar a foto da minha Proposta médica para orçamento na *${unit.name}*.`)
+    ? whatsappUrl(unit.whatsapp, `Olá! Gostaria de solicitar uma avaliação do meu veículo usado na troca na *${cleanStr(unit.name)}*.`)
     : null;
   const consultLink = unit
-    ? whatsappUrl(unit.whatsapp, `Olá! Preciso de atendimento rápido com um farmacêutico da *${unit.name}*.`)
+    ? whatsappUrl(unit.whatsapp, `Olá! Gostaria de simular financiamento em até 60x na *${cleanStr(unit.name)}*.`)
     : null;
 
   const sendOrder = () => {
