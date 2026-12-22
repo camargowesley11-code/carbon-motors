@@ -115,10 +115,10 @@ function FarmaHome() {
         backgroundSize: "24px 24px",
       }}
     >
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[340px] w-[680px] -translate-x-1/2 transform-gpu rounded-full bg-[#F59E0B]/15 blur-3xl" />
-      <div className="pointer-events-none absolute right-0 top-[520px] h-[300px] w-[420px] transform-gpu rounded-full bg-[#D97706]/10 blur-3xl" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[340px] w-[680px] -translate-x-1/2 transform-gpu rounded-full bg-[#F59E0B]/15 hidden" />
+      <div className="pointer-events-none absolute right-0 top-[520px] h-[300px] w-[420px] transform-gpu rounded-full bg-[#D97706]/10 hidden" />
 
-      <header className="relative z-10 border-b border-[#F59E0B]/25 bg-[#0F1115]/90 backdrop-blur-md">
+      <header className="relative z-10 border-b border-[#F59E0B]/25 bg-[#0F1115]/90 ">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#D97706]/50 bg-[#D97706]/15 shadow-[0_0_20px_rgba(245, 158, 11,0.3)]">

@@ -183,11 +183,11 @@ function PlanosComerciais() {
       `}</style>
 
       <div
-        className="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-[#F59E0B]/20 blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-[#F59E0B]/20 hidden"
         style={{ animation: "floatGlow1 11s ease-in-out infinite" }}
       />
       <div
-        className="pointer-events-none absolute -bottom-24 right-1/4 h-96 w-96 rounded-full bg-emerald-500/15 blur-3xl"
+        className="pointer-events-none absolute -bottom-24 right-1/4 h-96 w-96 rounded-full bg-emerald-500/15 hidden"
         style={{ animation: "floatGlow2 13s ease-in-out infinite" }}
       />
       <div className="relative z-10 mx-auto max-w-6xl">

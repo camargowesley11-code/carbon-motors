@@ -596,7 +596,7 @@ function FarmaAdmin() {
       </main>
 
       {editing && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 ">
           <form onSubmit={saveEdit} className="w-full max-w-md space-y-4 rounded-3xl border border-[#F59E0B]/50 bg-[#111318] p-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-black text-white">Editar Oferta & Imagem</h2>
