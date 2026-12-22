@@ -26,7 +26,7 @@ function FarmaAdmin() {
 
   const authFetch = async (path: string, method = "GET", body?: any) => {
     const { data: { session } } = await supabase.auth.getSession();
-    const url = import.meta.env.VITE_SUPABASE_URL || "https://supabase.co";
+    const url = import.meta.env.VITE_SUPABASE_URL || "https://vskmfytezwwcdzcvziij.supabase.co";
     const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_z9TxYnawXcLtvB9zwSSBUg_QVVeiLPg";
     const rawToken = session?.access_token || localStorage.getItem("ac_farma_token");
     const bearer = rawToken && rawToken !== "local_admin_bypass" ? rawToken : key;
