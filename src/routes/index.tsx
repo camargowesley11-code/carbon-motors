@@ -603,7 +603,7 @@ function FarmaHome() {
                 alt={selectedCar.name}
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#111319] via-transparent to-black/30" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#111319] to-transparent" />
               <button
                 type="button"
                 onClick={() => setSelectedCar(null)}
