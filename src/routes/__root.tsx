@@ -19,9 +19,9 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">PÃ¡gina nÃ£o encontrada</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">P?gina n?o encontrada</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Esta pÃ¡gina nÃ£o existe ou foi movida.
+          Esta p?gina n?o existe ou foi movida.
         </p>
         <div className="mt-6">
           <Link
@@ -47,7 +47,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          Esta pÃ¡gina nÃ£o carregou
+          Esta p?gina n?o carregou
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Algo deu errado do nosso lado. Tente novamente ou volte para a loja.
@@ -82,11 +82,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Carbon Motors â€” Disk-Entrega & Ofertas" },
-      { name: "description", content: "FarmÃ¡cia Carbon Motors: entrega rÃ¡pida, ofertas da semana e pedidos pelo WhatsApp." },
+      { title: "Carbon Motors ? Disk-Entrega & Ofertas" },
+      { name: "description", content: "Farm?cia Carbon Motors: entrega r?pida, ofertas da semana e pedidos pelo WhatsApp." },
       { name: "author", content: "Carbon Motors" },
-      { property: "og:title", content: "Carbon Motors â€” Disk-Entrega & Ofertas" },
-      { property: "og:description", content: "FarmÃ¡cia Carbon Motors: entrega rÃ¡pida, ofertas da semana e pedidos pelo WhatsApp." },
+      { property: "og:title", content: "Carbon Motors ? Disk-Entrega & Ofertas" },
+      { property: "og:description", content: "Farm?cia Carbon Motors: entrega r?pida, ofertas da semana e pedidos pelo WhatsApp." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

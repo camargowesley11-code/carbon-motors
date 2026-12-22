@@ -28,6 +28,8 @@ export const Route = createFileRoute("/")({
   component: FarmaHome,
 });
 
+const cleanStr = (s?: string | null) => (s || "").replace(/\u00c3\u00a1/g, "?").replace(/\u00c3\u00a0/g, "?").replace(/\u00c3\u00a2/g, "?").replace(/\u00c3\u00a3/g, "?").replace(/\u00c3\u00a9/g, "?").replace(/\u00c3\u00aa/g, "?").replace(/\u00c3\u00ad/g, "?").replace(/\u00c3\u00b3/g, "?").replace(/\u00c3\u00b4/g, "?").replace(/\u00c3\u00b5/g, "?").replace(/\u00c3\u00ba/g, "?").replace(/\u00c3\u00a7/g, "?").replace(/\u00e2\u20ac\u201d/g, "?").replace(/\u00e2\u20ac\u201c/g, "?");
+
 function FarmaHome() {
   const { data } = useSuspenseQuery(storefrontQuery);
   const [selectedUnitId, setSelectedUnitId] = useState<string>(data.units[0]?.id || "");
@@ -142,7 +144,7 @@ function FarmaHome() {
                 <MapPin className="h-4 w-4 text-[#D91E36]" />
                 Escolha a Loja / Consultor:
               </span>
-              {unit && <span className="text-xs font-medium text-slate-400">{unit.hours}</span>}
+              {unit && <span className="text-xs font-medium text-slate-400">{cleanStr(unit.hours)}</span>}
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               {data.units.map((u) => {
@@ -159,8 +161,8 @@ function FarmaHome() {
                     }`}
                   >
                     <div>
-                      <p className="text-sm font-bold">{u.name}</p>
-                      <p className="text-[11px] text-slate-400">{u.hours}</p>
+                      <p className="text-sm font-bold">{cleanStr(u.name)}</p>
+                      <p className="text-[11px] text-slate-400">{cleanStr(u.hours)}</p>
                     </div>
                     <span className={`h-2.5 w-2.5 rounded-full ${u.is_open ? "bg-emerald-400 shadow-[0_0_8px_#34d399]" : "bg-rose-500"}`} />
                   </button>
@@ -295,7 +297,7 @@ function FarmaHome() {
           <button
             type="button"
             onClick={() => setCheckoutOpen(true)}
-            className="flex w-full items-center justify-between rounded-2xl border border-orange-500/50 bg-gradient-to-r from-[#EA580C] to-[#F97316] px-5 py-4 text-slate-950 shadow-[0_0_30px_rgba(0,165,181,0.65)] transition hover:scale-[1.01]"
+            className="flex w-full items-center justify-between rounded-2xl border border-amber-500/50 bg-gradient-to-r from-[#EA580C] to-[#F97316] px-5 py-4 text-slate-950 shadow-[0_0_30px_rgba(0,165,181,0.65)] transition hover:scale-[1.01]"
           >
             <div className="flex items-center gap-2.5">
               <ShoppingBag className="h-5 w-5 stroke-[2.5]" />

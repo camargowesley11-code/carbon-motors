@@ -29,7 +29,7 @@ export type Product = {
 
 export type CartLine = { product: Product; quantity: number };
 
-export const PAYMENT_METHODS = ["Pix", "CartÃ£o na entrega"] as const;
+export const PAYMENT_METHODS = ["Pix", "Cart?o na entrega"] as const;
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 
 type Priced = Pick<Product, "price_cents" | "promo_price_cents">;
@@ -82,10 +82,10 @@ export function buildOrderMessage(input: {
 }): string {
   const items = input.lines.map(
     (l) =>
-      `â€¢ ${l.quantity}x ${l.product.name} â€” ${formatBRL(effectivePriceCents(l.product) * l.quantity)}`,
+      `â€¢ ${l.quantity}x ${l.product.name} ? ${formatBRL(effectivePriceCents(l.product) * l.quantity)}`,
   );
   const out = [
-    "*Novo pedido â€” AC Farma*",
+    "*Novo pedido ? AC Farma*",
     `Unidade: ${input.unitName}`,
     "",
     "*Itens:*",
@@ -95,7 +95,7 @@ export function buildOrderMessage(input: {
     "",
   ];
   if (input.customerName.trim()) out.push(`Cliente: ${input.customerName.trim()}`);
-  out.push(`EndereÃ§o: ${input.address.trim()}`, `Pagamento: ${input.payment}`);
+  out.push(`Endere?o: ${input.address.trim()}`, `Pagamento: ${input.payment}`);
   return out.join("\n");
 }
 

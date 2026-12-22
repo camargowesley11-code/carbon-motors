@@ -81,7 +81,7 @@ function FarmaAdmin() {
     if (resAuth.data?.session?.access_token) {
       localStorage.setItem("ac_farma_token", resAuth.data.session.access_token);
     }
-    toast.success(isSignUp ? "Conta criada! Verifique o cÃ³digo se solicitado." : "Bem-vindo ao painel Carbon Motors!");
+    toast.success(isSignUp ? "Conta criada! Verifique o c?digo se solicitado." : "Bem-vindo ao painel Carbon Motors!");
     qc.invalidateQueries({ queryKey: ["admin-session"] });
   };
 
@@ -356,7 +356,7 @@ function FarmaAdmin() {
   const createProduct = async (e: React.FormEvent) => {
     e.preventDefault();
     const pCents = parseBRLToCents(newPrice);
-    if (!newName.trim() || !pCents) return toast.error("Preencha nome e preÃ§o vÃ¡lido.");
+    if (!newName.trim() || !pCents) return toast.error("Preencha nome e pre?o v?lido.");
     const promoCents = newPromo.trim() ? parseBRLToCents(newPromo) : null;
     await authFetch("products", "POST", {
       name: newName.trim(),
@@ -392,7 +392,7 @@ function FarmaAdmin() {
     e.preventDefault();
     if (!editing) return;
     const pCents = parseBRLToCents(editPrice);
-    if (!editName.trim() || !pCents) return toast.error("Informe nome e preÃ§o vÃ¡lido.");
+    if (!editName.trim() || !pCents) return toast.error("Informe nome e pre?o v?lido.");
     const promoCents = editPromo.trim() ? parseBRLToCents(editPromo) : null;
     updateProduct.mutate({
       id: editing.id,
@@ -414,16 +414,16 @@ function FarmaAdmin() {
             <BrandCross className="h-7 w-7 text-[#D91E36]" />
             <div>
               <h1 className="text-lg font-black">Painel Carbon Motors</h1>
-              <p className="text-xs text-slate-400">GestÃ£o das Unidades e Ofertas</p>
+              <p className="text-xs text-slate-400">Gest?o das Unidades e Ofertas</p>
             </div>
           </div>
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Seu e-mail" className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm" />
-          <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Senha (mÃ­n. 6 caracteres)" className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm" />
+          <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Senha (m?n. 6 caracteres)" className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm" />
           <button type="submit" className="w-full rounded-xl bg-[#EA580C] py-3 text-sm font-black text-slate-950">
             {isSignUp ? "Criar Conta Admin" : "Entrar no Painel"}
           </button>
           <button type="button" onClick={() => setIsSignUp(!isSignUp)} className="w-full text-center text-xs text-[#00D4E8] underline">
-            {isSignUp ? "JÃ¡ tenho conta? Fazer login" : "Primeiro acesso? Criar conta"}
+            {isSignUp ? "J? tenho conta? Fazer login" : "Primeiro acesso? Criar conta"}
           </button>
         </form>
       </div>
@@ -497,7 +497,7 @@ function FarmaAdmin() {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs text-slate-400">HorÃ¡rio de Atendimento</label>
+                    <label className="mb-1 block text-xs text-slate-400">Hor?rio de Atendimento</label>
                     <input
                       defaultValue={u.hours}
                       onBlur={(e) => e.target.value !== u.hours && updateUnit.mutate({ id: u.id, patch: { hours: e.target.value } })}
@@ -532,8 +532,8 @@ function FarmaAdmin() {
               </div>
               <div className="grid gap-3 sm:grid-cols-4">
                 <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Nome do produto" className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm sm:col-span-2" />
-                <input value={newPrice} onChange={(e) => setNewPrice(e.target.value)} placeholder="PreÃ§o normal (ex: 49,90)" className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
-                <input value={newPromo} onChange={(e) => setNewPromo(e.target.value)} placeholder="PreÃ§o promo (opcional)" className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
+                <input value={newPrice} onChange={(e) => setNewPrice(e.target.value)} placeholder="Pre?o normal (ex: 49,90)" className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
+                <input value={newPromo} onChange={(e) => setNewPromo(e.target.value)} placeholder="Pre?o promo (opcional)" className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 {newImage && <img src={newImage} alt="Preview" className="h-10 w-10 rounded-lg border border-[#F97316] object-contain bg-slate-900/80 p-1" />}
@@ -617,22 +617,22 @@ function FarmaAdmin() {
               <input value={editName} onChange={(e) => setEditName(e.target.value)} required className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-slate-400">DescriÃ§Ã£o curta</label>
+              <label className="mb-1 block text-xs text-slate-400">Descri??o curta</label>
               <input value={editDesc} onChange={(e) => setEditDesc(e.target.value)} className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block text-xs text-slate-400">PreÃ§o Normal (R$)</label>
+                <label className="mb-1 block text-xs text-slate-400">Pre?o Normal (R$)</label>
                 <input value={editPrice} onChange={(e) => setEditPrice(e.target.value)} required className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
               </div>
               <div>
-                <label className="mb-1 block text-xs text-slate-400">PreÃ§o Promo (R$)</label>
+                <label className="mb-1 block text-xs text-slate-400">Pre?o Promo (R$)</label>
                 <input value={editPromo} onChange={(e) => setEditPromo(e.target.value)} placeholder="Opcional" className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
               </div>
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <button type="button" onClick={() => setEditing(null)} className="rounded-xl border border-slate-700 px-4 py-2 text-xs font-bold">Cancelar</button>
-              <button type="submit" disabled={updateProduct.isPending} className="rounded-xl bg-[#EA580C] px-5 py-2 text-xs font-black uppercase text-slate-950">Salvar AlteraÃ§Ãµes</button>
+              <button type="submit" disabled={updateProduct.isPending} className="rounded-xl bg-[#EA580C] px-5 py-2 text-xs font-black uppercase text-slate-950">Salvar Altera??es</button>
             </div>
           </form>
         </div>

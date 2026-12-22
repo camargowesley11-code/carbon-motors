@@ -8,6 +8,18 @@ interface Cylinder3DProps {
   onAdd: (product: Product) => void;
 }
 
+
+const resolveCarImage = (name: string, url?: string | null) => {
+  if (url && (url.startsWith("data:image") || url.startsWith("http"))) return url;
+  const n = name.toLowerCase();
+  if (n.includes("corolla")) return "https://unsplash.com";
+  if (n.includes("compass") || n.includes("jeep")) return "https://unsplash.com";
+  if (n.includes("nivus") || n.includes("vw") || n.includes("t-cross")) return "https://unsplash.com";
+  if (n.includes("civic") || n.includes("honda")) return "https://unsplash.com";
+  if (n.includes("s10") || n.includes("hilux") || n.includes("ranger")) return "https://unsplash.com";
+  return "https://unsplash.com";
+};
+
 export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
   // Garante pelo menos 10 cards no anel para fechar o cilindro 360° sem espaços vazios
   const items =
@@ -111,9 +123,9 @@ export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
                     </span>
                   )}
                   <img
-                    src={resolveProductImage(product.image_url, product.name)}
+                    src={resolveCarImage(product.name, product.image_url)}
                     alt={product.name}
-                    className={product.image_url?.startsWith("data:image") ? "h-full w-full object-contain p-1" : "h-full w-full object-cover"}
+                    className={product.image_url?.startsWith("data:image") ? "h-full w-full object-cover" : "h-full w-full object-cover"}
                   />
                 </div>
 
