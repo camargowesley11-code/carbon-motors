@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from "react";
+﻿import { useMemo, useRef, useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { FileText, MapPin, MessageCircle, Plus, Search, ShoppingBag, Sparkles, Trash2 } from "lucide-react";
@@ -49,8 +49,9 @@ function FarmaHome() {
   const [search, setSearch] = useState("");
   const [cart, setCart] = useState<CartLine[]>([]);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
-  const [customerName, setCustomerName] = useState("");
-  const [address, setAddress] = useState("");
+  const nameRef = useRef<HTMLInputElement>(null);
+  const tradeRef = useRef<HTMLInputElement>(null);
+  
   const [payment, setPayment] = useState<string>("À Vista / Pix");
 
   const unit = useMemo(
@@ -97,8 +98,10 @@ function FarmaHome() {
     : null;
 
   const sendOrder = () => {
-    if (!unit || cart.length === 0 || !address.trim()) return;
-    const msg = buildOrderMessage({ unitName: unit.name, lines: cart, customerName, address, payment });
+    const info = tradeRef.current?.value.trim() || "";
+    const nome = nameRef.current?.value.trim() || "";
+    if (!unit || cart.length === 0 || !info) return alert("Informe seu veículo na troca ou cidade.");
+    const msg = buildOrderMessage({ unitName: cleanStr(unit.name), lines: cart, customerName: nome, address: info, payment: payment as any });
     const url = whatsappUrl(unit.whatsapp, msg);
     if (url) window.open(url, "_blank");
   };
@@ -315,11 +318,11 @@ function FarmaHome() {
               <div className="mt-4 space-y-3 border-t border-zinc-800 pt-3">
                 <div>
                   <label className="mb-1 block text-xs font-bold text-zinc-300">Seu Nome</label>
-                  <input type="text" value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder="Ex: João Silva" className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm text-white" />
+                  <input type="text" ref={nameRef} defaultValue="" placeholder="Ex: João Silva" className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm text-white" />
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-bold text-zinc-300">Veículo na troca ou cidade *</label>
-                  <input type="text" value={address} onChange={(e) => setTradeInfo(e.target.value)} placeholder="Ex: Tenho Onix 2020 na troca / Papanduva" className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm text-white" />
+                  <input type="text" ref={tradeRef} defaultValue="" placeholder="Ex: Tenho Onix 2020 na troca / Papanduva" className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm text-white" />
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-bold text-zinc-300">Condição Pretendida</label>
@@ -348,7 +351,7 @@ function FarmaHome() {
               </div>
               <button
                 type="button"
-                disabled={!address.trim()}
+                
                 onClick={sendOrder}
                 className="w-full rounded-xl bg-amber-500 py-3.5 text-sm font-black uppercase text-zinc-950 shadow-[0_0_20px_rgba(245,158,11,0.4)] disabled:opacity-40"
               >
