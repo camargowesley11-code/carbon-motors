@@ -15,7 +15,7 @@ export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
   const items = products.slice(0, 8);
   const count = Math.max(items.length, 1);
   const step = 360 / count;
-  const radius = count <= 4 ? 260 : 350;
+  const radius = count <= 4 ? 235 : 300;
 
   useEffect(() => {
     if (paused || items.length <= 1) return;
@@ -64,9 +64,9 @@ export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
         </div>
       </div>
 
-      <div className="relative mx-auto flex h-[310px] w-full items-center justify-center" style={{ perspective: "1100px" }}>
+      <div className="relative mx-auto flex h-[365px] pt-6 w-full items-center justify-center" style={{ perspective: "1100px" }}>
         <div
-          className="relative h-[275px] w-[240px] transition-transform duration-300 ease-out"
+          className="relative h-[275px] w-[225px] transition-transform duration-300 ease-out"
           style={{
             transformStyle: "preserve-3d",
             transform: `rotateY(${angle}deg)`,

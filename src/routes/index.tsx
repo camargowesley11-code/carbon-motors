@@ -135,25 +135,13 @@ function FarmaHome() {
             <span className="text-slate-400">(410+ Google)</span></div></div>
         </div>
 
-        <div className="w-full overflow-hidden border-t border-[#F59E0B]/30 bg-[#090A0D] py-2">
-          <div className="flex w-max animate-[marquee_26s_linear_infinite] whitespace-nowrap text-xs font-bold tracking-wider text-[#FBBF24]">
-            <span className="mx-4">🚗 VEÍCULOS PERICIADOS COM LAUDO  •  💳 FINANCIAMENTO EM ATÉ 60X  •  🔄 ACEITAMOS SEU USADO NA TROCA  •  ⚡ APROVAÇÃO RÁPIDA  •  </span>
-            <span className="mx-4">🚗 VEÍCULOS PERICIADOS COM LAUDO  •  💳 FINANCIAMENTO EM ATÉ 60X  •  🔄 ACEITAMOS SEU USADO NA TROCA  •  ⚡ APROVAÇÃO RÁPIDA  •  </span>
-          </div>
-        </div>
-      </header>
+        </header>
 
       <main className="relative z-10 mx-auto max-w-5xl px-4 pt-6">
         {data.units.length > 0 && (
-          <div className="mb-5 rounded-2xl border border-[#F59E0B]/30 bg-[#12141A]/90 p-4 backdrop-blur-md">
-            <div className="mb-2.5 flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#FBBF24]">
-                <MapPin className="h-4 w-4 text-[#D97706]" />
-                Escolha a Loja / Pátio:
-              </span>
-              {unit && <span className="text-xs font-medium text-slate-400">{(unit.hours || "").replace(/P\?tio/g, "Pátio").replace(/S\?b/g, "Sáb").replace(/\?s /g, "às ").replace(/ \? /g, " — ")}</span>}
-            </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-zinc-800/80 bg-[#12141A]/80 px-4 py-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Unidade:</span>
               {data.units.map((u) => {
                 const active = u.id === unit?.id;
                 return (
@@ -161,24 +149,21 @@ function FarmaHome() {
                     key={u.id}
                     type="button"
                     onClick={() => setSelectedUnitId(u.id)}
-                    className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition ${
+                    className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold transition ${
                       active
-                        ? "border-[#F59E0B] bg-[#F59E0B]/20 text-white shadow-[0_0_20px_rgba(245, 158, 11,0.3)]"
-                        : "border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700"
+                        ? "bg-amber-500 text-zinc-950 shadow-[0_0_14px_rgba(245,158,11,0.35)]"
+                        : "border border-zinc-700/80 bg-zinc-900 text-zinc-300 hover:border-amber-500/50"
                     }`}
                   >
-                    <div>
-                      <p className="text-sm font-bold">{(u.name || "").replace(/P\?tio/g, "Pátio").replace(/S\?b/g, "Sáb").replace(/\?s /g, "às ").replace(/ \? /g, " — ")}</p>
-                      <p className="text-[11px] text-slate-400">{(u.hours || "").replace(/P\?tio/g, "Pátio").replace(/S\?b/g, "Sáb").replace(/\?s /g, "às ").replace(/ \? /g, " — ")}</p>
-                    </div>
-                    <span className={`h-2.5 w-2.5 rounded-full ${u.is_open ? "bg-emerald-400 shadow-[0_0_8px_#34d399]" : "bg-rose-500"}`} />
+                    <span className={`h-2 w-2 rounded-full ${u.is_open ? "bg-emerald-400" : "bg-rose-500"}`} />
+                    {cleanText(u.name)}
                   </button>
                 );
               })}
             </div>
+            {unit && <span className="text-[11px] font-medium text-zinc-400">{cleanText(unit.hours)}</span>}
           </div>
         )}
-
         <Cylinder3D products={cylinderItems} onAdd={addToCart} />
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <a
