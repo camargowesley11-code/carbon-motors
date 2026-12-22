@@ -18,17 +18,18 @@ export const storefrontQuery = queryOptions({
   queryKey: ["storefront"],
   staleTime: 0,
   queryFn: async () => {
-    const h = { apikey: "sb_publishable_z9TxYnawXcLtvB9zwSSBUg_QVVeiLPg" };
+    const h = { "Content-Type": "application/json", "apikey": "sb_publishable_z9TxYnawXcLtvB9zwSSBUg_QVVeiLPg" };
     const [uJson, cJson, pJson] = await Promise.all([
       fetch("https://vskmfytezwwcdzcvziij.supabase.co/rest/v1/units?select=*&order=sort_order", { headers: h }).then(r => r.json()).catch(() => []),
       fetch("https://vskmfytezwwcdzcvziij.supabase.co/rest/v1/categories?select=*&order=sort_order", { headers: h }).then(r => r.json()).catch(() => []),
-      fetch("https://vskmfytezwwcdzcvziij.supabase.co/rest/v1/products?select=*&is_active=eq.true&order=sort_order,name", { headers: h }).then(r => r.json()).catch(() => []),
+      fetch("https://vskmfytezwwcdzcvziij.supabase.co/rest/v1/products?select=*&order=sort_order,name", { headers: h }).then(r => r.json()).catch(() => []),
     ]);
 
+    const allProducts = Array.isArray(pJson) ? pJson.filter((p: any) => p.is_active !== false) : [];
     return {
       units: (Array.isArray(uJson) && uJson.length > 0 ? uJson : DEMO_UNITS) as Unit[],
       categories: (Array.isArray(cJson) && cJson.length > 0 ? cJson : DEMO_CATEGORIES) as Category[],
-      products: (Array.isArray(pJson) ? pJson : []) as Product[],
+      products: allProducts as Product[],
     };
   },
 });
