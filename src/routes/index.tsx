@@ -6,7 +6,6 @@ import { FileText, MapPin, MessageCircle, Plus, Search, ShoppingBag, Sparkles, T
 import { BrandCross } from "@/components/store/BrandCross";
 import { resolveProductImage } from "@/lib/product-images";
 import { Cylinder3D } from "@/components/store/Cylinder3D";
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import {
   buildOrderMessage,
   cartCount,
@@ -288,10 +287,9 @@ function FarmaHome() {
       )}
 
       {checkoutOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/80" onClick={() => setCheckoutOpen(false)}>
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/80" onClick={(e) => { if (e.target === e.currentTarget) setCheckoutOpen(false); }}>
           <div
             className="flex h-full w-full max-w-md flex-col justify-between border-l border-zinc-800 bg-[#0F1115] p-5 text-zinc-100 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
           >
             <div>
               <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
@@ -322,7 +320,7 @@ function FarmaHome() {
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-bold text-zinc-300">Veículo na troca ou cidade *</label>
-                  <input type="text" ref={tradeRef} defaultValue="" placeholder="Ex: Tenho Onix 2020 na troca / Papanduva" className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm text-white" />
+                  <input type="text" ref={tradeRef} defaultValue="" placeholder="Ex: Tenho Onix 2020 na troca / Papanduva" autoComplete="off" className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm text-white" />
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-bold text-zinc-300">Condição Pretendida</label>
