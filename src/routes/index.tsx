@@ -15,10 +15,8 @@ import {
   effectivePriceCents,
   formatBRL,
   hasPromo,
-  PAYMENT_METHODS,
   whatsappUrl,
   type CartLine,
-  type PaymentMethod,
   type Product,
 } from "@/lib/store";
 import { storefrontQuery } from "@/lib/store-queries";
@@ -53,7 +51,7 @@ function FarmaHome() {
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [customerName, setCustomerName] = useState("");
   const [address, setAddress] = useState("");
-  const [payment, setPayment] = useState<PaymentMethod>("Pix");
+  const [payment, setPayment] = useState<string>("À Vista / Pix");
 
   const unit = useMemo(
     () => data.units.find((u) => u.id === selectedUnitId) || data.units[0],
