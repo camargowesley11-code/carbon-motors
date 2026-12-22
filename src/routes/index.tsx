@@ -1,4 +1,4 @@
-﻿import { useMemo, useRef, useState } from "react";
+﻿import { useEffect, useMemo, useRef, useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { FileText, MapPin, MessageCircle, Plus, Search, ShoppingBag, Sparkles, Trash2 } from "lucide-react";
@@ -54,6 +54,31 @@ function FarmaHome() {
   const [payment, setPayment] = useState<string>("À Vista / Pix");
   const [activeTab, setActiveTab] = useState<number>(0);
   const [heroSlide, setHeroSlide] = useState<number>(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setHeroSlide((prev) => (prev + 1) % 3);
+    }, 5200);
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const els = document.querySelectorAll("[data-reveal]");
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("opacity-100", "translate-y-0");
+            entry.target.classList.remove("opacity-0", "translate-y-6");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    els.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
+
 
   const unit = useMemo(
     () => data.units.find((u) => u.id === selectedUnitId) || data.units[0],
@@ -145,6 +170,18 @@ function FarmaHome() {
         </div>
 
         </header>
+      
+      <style>{`
+        @keyframes btnShimmer {
+          0% { transform: translateX(-150%) skewX(-25deg); }
+          50%, 100% { transform: translateX(280%) skewX(-25deg); }
+        }
+        @keyframes hudPulse {
+          0%, 100% { opacity: 0.35; }
+          50% { opacity: 0.9; }
+        }
+      `}</style>
+
       {/* Hero Full-Width Cinemático estilo Renault */}
       <section className="relative h-[440px] w-full overflow-hidden border-b border-zinc-800 bg-[#090A0D] sm:h-[520px]">
         <style>{`
@@ -236,7 +273,7 @@ function FarmaHome() {
       </section>
 
       <main className="relative z-10 mx-auto max-w-5xl px-4 pt-6">
-        <section className="mb-6 overflow-hidden rounded-3xl border border-amber-500/30 bg-gradient-to-r from-[#161923] via-[#11131A] to-[#0D0F14] p-5 shadow-xl sm:p-7">
+        <section data-reveal className="mb-6 overflow-hidden rounded-3xl opacity-0 translate-y-6 transition-all duration-700 ease-out border border-amber-500/30 bg-gradient-to-r from-[#161923] via-[#11131A] to-[#0D0F14] p-5 shadow-xl sm:p-7">
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
             <div className="max-w-xl">
               <span className="inline-block rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-amber-400">
@@ -441,7 +478,7 @@ function FarmaHome() {
         </footer>
       
         {/* Seção Editorial com Abas Interativas estilo Renault */}
-        <section className="mt-12 overflow-hidden rounded-3xl border border-zinc-800 bg-[#111319] p-5 sm:p-8">
+        <section data-reveal className="mt-12 overflow-hidden rounded-3xl opacity-0 translate-y-6 transition-all duration-700 ease-out border border-zinc-800 bg-[#111319] p-5 sm:p-8">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-zinc-800 pb-4">
             <div>
               <span className="text-[11px] font-black uppercase tracking-widest text-amber-400">Padrão Carbon Motors</span>
