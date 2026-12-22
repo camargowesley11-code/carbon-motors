@@ -316,7 +316,7 @@ function FarmaAdmin() {
           const promoCents = it.promo ? parseBRLToCents(String(it.promo)) : null;
           if (!pCents) continue;
           try {
-            try { await authFetch("products", "POST", {
+            await authFetch("products", "POST", {
               name: String(it.name).trim(),
               description: String(it.description || "Oferta especial Carbon Motors").trim(),
               category_id: [newCat, adminData.data?.categories[0]?.id].find((id) => id && /^[0-9a-f-]{36}$/i.test(id)) || null,
@@ -380,7 +380,7 @@ function FarmaAdmin() {
     const pCents = parseBRLToCents(newPrice);
     if (!newName.trim() || !pCents) return toast.error("Preencha o modelo e um valor válido.");
     const promoCents = newPromo.trim() ? parseBRLToCents(newPromo) : null;
-    await authFetch("products", "POST", {
+    try { await authFetch("products", "POST", {
       name: newName.trim(),
       description: newDesc.trim() || "Oferta especial Carbon Motors",
       category_id: newCat || adminData.data?.categories[0]?.id || null,
