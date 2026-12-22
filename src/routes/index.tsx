@@ -267,6 +267,27 @@ function FarmaHome() {
             );
           })}
         </div>
+      
+        <section className="mt-10 rounded-3xl border border-zinc-800 bg-gradient-to-br from-[#141720] to-[#0D0F14] p-6">
+          <div className="mb-5">
+            <span className="text-[11px] font-black uppercase tracking-widest text-amber-400">Por que comprar na Carbon Motors</span>
+            <h2 className="mt-1 text-xl font-black text-white">Transparência total em cada negociação</h2>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="rounded-2xl border border-zinc-800/80 bg-zinc-900/60 p-4">
+              <p className="text-sm font-black text-amber-400">01. Perícia Cautelar Completa</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">Todos os veículos passam por vistoria estrutural, histórico de leilão e procedência documental antes de entrar no pátio.</p>
+            </div>
+            <div className="rounded-2xl border border-zinc-800/80 bg-zinc-900/60 p-4">
+              <p className="text-sm font-black text-amber-400">02. Melhor Avaliação do Usado</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">Avaliamos seu carro ou moto na hora com base real de mercado, inclusive com financiamento em aberto.</p>
+            </div>
+            <div className="rounded-2xl border border-zinc-800/80 bg-zinc-900/60 p-4">
+              <p className="text-sm font-black text-amber-400">03. Financiamento Multi-Bancos</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">Taxas competitivas nos principais bancos parceiros com entrada facilitada no cartão ou via usado na troca.</p>
+            </div>
+          </div>
+        </section>
       </main>
 
       {totalItems > 0 && (
