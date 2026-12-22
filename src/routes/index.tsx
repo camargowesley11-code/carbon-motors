@@ -172,45 +172,22 @@ function FarmaHome() {
           </div>
         )}
         <Cylinder3D products={cylinderItems} onAdd={addToCart} />
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <a
-            href={rxLink || "#"}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center justify-between rounded-2xl border-2 border-[#F59E0B] bg-gradient-to-r from-[#F59E0B] to-[#F59E0B] py-3 px-4 text-zinc-950 shadow-[0_0_25px_rgba(245, 158, 11,0.45)] transition hover:scale-[1.01]"
-          >
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-950/15">
-                <FileText className="h-6 w-6 text-slate-950" />
-              </div>
-              <div>
-                <p className="text-sm font-black uppercase tracking-wide sm:text-base">AVALIAR USADO NA TROCA</p>
-                <p className="text-xs font-semibold text-slate-900">Envie fotos e ano do seu carro</p>
-              </div>
-            </div>
-            <Sparkles className="h-5 w-5" />
-          </a>
-
-          <a
-            href={consultLink || "#"}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center justify-between rounded-2xl border-2 border-[#F59E0B] bg-gradient-to-r from-[#18181B] to-[#D97706] py-3 px-4 text-white shadow-[0_0_25px_rgba(245, 158, 11,0.45)] transition hover:scale-[1.01]"
-          >
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15">
-                <MessageCircle className="h-6 w-6 text-white" />
-              </div>
-              <div>
-                <p className="text-sm font-black uppercase tracking-wide sm:text-base">SIMULAR FINANCIAMENTO</p>
-                <p className="text-xs font-medium text-rose-100">Parcelas em até 60x • Aprovação rápida</p>
-              </div>
-            </div>
-            <Sparkles className="h-5 w-5" />
-          </a>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-800 bg-[#12141B] px-4 py-3.5">
+          <div className="flex items-center gap-2.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+            <p className="text-xs font-semibold text-zinc-300">
+              Financiamento em até <span className="font-bold text-amber-400">60x</span> ou avaliação imediata do seu usado na troca:
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <a href={rxLink || "#"} target="_blank" rel="noreferrer" className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-extrabold text-amber-400 transition hover:bg-amber-500 hover:text-zinc-950">
+              Avaliar Usado na Troca
+            </a>
+            <a href={consultLink || "#"} target="_blank" rel="noreferrer" className="rounded-xl bg-amber-500 px-4 py-2 text-xs font-black text-zinc-950 transition hover:brightness-105">
+              Simular Financiamento
+            </a>
+          </div>
         </div>
-
-        
         <div className="mb-6 space-y-3">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
