@@ -145,6 +145,40 @@ function FarmaHome() {
         </header>
 
       <main className="relative z-10 mx-auto max-w-5xl px-4 pt-6">
+        <section className="mb-6 overflow-hidden rounded-3xl border border-amber-500/30 bg-gradient-to-r from-[#161923] via-[#11131A] to-[#0D0F14] p-5 shadow-xl sm:p-7">
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+            <div className="max-w-xl">
+              <span className="inline-block rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-amber-400">
+                Concessionária Digital • Papanduva e Região
+              </span>
+              <h1 className="mt-2.5 text-2xl font-black leading-tight text-white sm:text-3xl">
+                Seu próximo carro periciado com <span className="text-amber-400">aprovação imediata</span>
+              </h1>
+              <p className="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                Estoque selecionado com laudo cautelar 100% aprovado, garantia estendida de motor e câmbio e a melhor avaliação do seu usado na troca.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-2 lg:w-80 shrink-0">
+              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-3 text-center">
+                <p className="text-lg font-black text-amber-400">+480</p>
+                <p className="text-[11px] text-zinc-400">Carros Entregues</p>
+              </div>
+              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-3 text-center">
+                <p className="text-lg font-black text-emerald-400">100%</p>
+                <p className="text-[11px] text-zinc-400">Laudo Cautelar</p>
+              </div>
+              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-3 text-center">
+                <p className="text-lg font-black text-amber-400">Até 60x</p>
+                <p className="text-[11px] text-zinc-400">Parcelamento</p>
+              </div>
+              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-3 text-center">
+                <p className="text-lg font-black text-white">1 Ano</p>
+                <p className="text-[11px] text-zinc-400">Garantia Total</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {data.units.length > 0 && (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-zinc-800/80 bg-[#12141A]/80 px-4 py-2.5">
             <div className="flex flex-wrap items-center gap-2">
@@ -288,6 +322,32 @@ function FarmaHome() {
             </div>
           </div>
         </section>
+      
+        <section className="mt-10 rounded-3xl border border-zinc-800 bg-gradient-to-br from-[#141720] to-[#0D0F14] p-6">
+          <div className="mb-5">
+            <span className="text-[11px] font-black uppercase tracking-widest text-amber-400">Garantia Carbon Motors</span>
+            <h2 className="mt-1 text-xl font-black text-white">Compra segura do início à entrega das chaves</h2>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="rounded-2xl border border-zinc-800/80 bg-zinc-900/60 p-4">
+              <p className="text-sm font-black text-amber-400">01. Vistoria Cautelar 360°</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">Checagem rigorosa de estrutura, pintura, quilometragem real e histórico documental sem passagem por leilão.</p>
+            </div>
+            <div className="rounded-2xl border border-zinc-800/80 bg-zinc-900/60 p-4">
+              <p className="text-sm font-black text-amber-400">02. Troca Justa na Hora</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">Recebemos seu carro ou moto como parte do pagamento com avaliação transparente e quitação imediata.</p>
+            </div>
+            <div className="rounded-2xl border border-zinc-800/80 bg-zinc-900/60 p-4">
+              <p className="text-sm font-black text-amber-400">03. Financiamento Facilitado</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">Simulação rápida nos principais bancos com entrada parcelada em até 18x no cartão de crédito.</p>
+            </div>
+          </div>
+        </section>
+
+        <footer className="mt-8 border-t border-zinc-800/80 pt-6 pb-4 text-center text-xs text-zinc-500">
+          <p className="font-bold text-zinc-300">CARBON MOTORS • Seminovos Selecionados &amp; Consultoria Automotiva</p>
+          <p className="mt-1">Papanduva — SC • Atendimento Segunda a Sexta 08h às 18h30 | Sábado 08h às 13h</p>
+        </footer>
       </main>
 
       {totalItems > 0 && (
