@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { BrandCross } from "@/components/store/BrandCross";
 import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
+import { DEMO_CATEGORIES, DEMO_PRODUCTS, DEMO_UNITS } from "@/lib/store-queries";
 import { resolveProductImage } from "@/lib/product-images";
 import { formatBRL, parseBRLToCents, type Category, type Product, type Unit } from "@/lib/store";
 
@@ -70,9 +71,9 @@ function FarmaAdmin() {
         supabase.from("products").select("*").order("sort_order").order("name"),
       ]);
       return {
-        units: (u.data || []) as Unit[],
-        categories: (c.data || []) as Category[],
-        products: (p.data || []) as Product[],
+        units: uRes.data && uRes.data.length > 0 ? uRes.data : DEMO_UNITS,
+        categories: cRes.data && cRes.data.length > 0 ? cRes.data : DEMO_CATEGORIES,
+        products: pRes.data && pRes.data.length > 0 ? pRes.data : DEMO_PRODUCTS,
       };
     },
   });
