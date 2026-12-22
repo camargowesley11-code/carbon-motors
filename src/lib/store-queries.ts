@@ -18,7 +18,8 @@ export const storefrontQuery = queryOptions({
   queryKey: ["storefront"],
   staleTime: 0,
   queryFn: async () => {
-    const h = { "Content-Type": "application/json", "apikey": "sb_publishable_z9TxYnawXcLtvB9zwSSBUg_QVVeiLPg" };
+    const k = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY || "";
+    const h = { "Content-Type": "application/json", "apikey": k };
     const [uJson, cJson, pJson] = await Promise.all([
       fetch("https://vskmfytezwwcdzcvziij.supabase.co/rest/v1/units?select=*&order=sort_order", { headers: h }).then(r => r.json()).catch(() => []),
       fetch("https://vskmfytezwwcdzcvziij.supabase.co/rest/v1/categories?select=*&order=sort_order", { headers: h }).then(r => r.json()).catch(() => []),
