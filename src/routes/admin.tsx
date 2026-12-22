@@ -639,7 +639,7 @@ function FarmaAdmin() {
             </div>
             <div>
               <label className="mb-1 block text-xs text-slate-400">Ficha Técnica & Opcionais (Ano, KM, Câmbio, Opcionais...)</label>
-              <input value={editDesc} onChange={(e) => setEditDesc(e.target.value)} className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
+              <textarea value={editDesc} onChange={(e) => setEditDesc(e.target.value)} rows={4} placeholder="Ex: 2023/2024 • 18.500 km • Automático CVT • Teto Solar • Bancos em Couro • Laudo 100% Aprovado..." className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none" /> setEditDesc(e.target.value)} className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
@@ -653,7 +653,7 @@ function FarmaAdmin() {
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <button type="button" onClick={() => setEditing(null)} className="rounded-xl border border-slate-700 px-4 py-2 text-xs font-bold">Cancelar</button>
-              <button type="submit" disabled={updateProduct.isPending} className="rounded-xl bg-[#F59E0B] px-5 py-2 text-xs font-black uppercase text-slate-950">Salvar Altera??es</button>
+              <button type="submit" disabled={updateProduct.isPending} className="rounded-xl bg-[#F59E0B] px-5 py-2 text-xs font-black uppercase text-slate-950">Salvar Alterações</button>
             </div>
           </form>
         </div>
