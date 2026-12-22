@@ -287,7 +287,7 @@ function FarmaHome() {
       )}
 
       {checkoutOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-xs" onClick={() => setCheckoutOpen(false)}>
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/80" onClick={() => setCheckoutOpen(false)}>
           <div
             className="flex h-full w-full max-w-md flex-col justify-between border-l border-zinc-800 bg-[#0F1115] p-5 text-zinc-100 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
@@ -326,7 +326,7 @@ function FarmaHome() {
                 <div>
                   <label className="mb-1 block text-xs font-bold text-zinc-300">Condição Pretendida</label>
                   <div className="grid grid-cols-2 gap-2">
-                    {PAYMENT_METHODS.map((pm) => (
+                    {(["À Vista / Pix", "Financiamento 60x", "Usado na Troca", "Consórcio"] as const).map((pm) => (
                       <button
                         key={pm}
                         type="button"
