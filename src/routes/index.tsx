@@ -53,6 +53,7 @@ function FarmaHome() {
   
   const [payment, setPayment] = useState<string>("À Vista / Pix");
   const [activeTab, setActiveTab] = useState<number>(0);
+  const [selectedCar, setSelectedCar] = useState<Product | null>(null);
   const [heroSlide, setHeroSlide] = useState<number>(0);
 
   useEffect(() => {
@@ -400,7 +401,7 @@ function FarmaHome() {
                 key={product.id}
                 className="flex items-center justify-between gap-3 rounded-2xl border border-slate-800/90 bg-[#12141A]/90 p-3.5 transition hover:border-[#F59E0B]/60"
               >
-                <div className="min-w-0 flex-1">
+                <div onClick={() => setSelectedCar(product)} className="min-w-0 flex-1 cursor-pointer">
                   {promo && off > 0 && (
                     <span className="mb-1 inline-block rounded bg-[#D97706] px-2 py-0.5 text-[10px] font-black text-white">
                       -{off}% OFF
@@ -415,7 +416,7 @@ function FarmaHome() {
                 </div>
 
                 <div className="relative h-24 w-36 shrink-0 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
-                  <img src={resolveProductImage(product.image_url, product.name)} alt={product.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                  <img onClick={() => setSelectedCar(product)} src={resolveProductImage(product.image_url, product.name)} alt={product.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 cursor-pointer" />
                   <button
                     type="button"
                     onClick={() => addToCart(product)}
@@ -590,6 +591,101 @@ function FarmaHome() {
             </div>
             <span className="text-base font-black">{formatBRL(totalValue)}</span>
           </button>
+        </div>
+      )}
+
+      
+      {/* Modal de Ficha Técnica Completa do Veículo */}
+      {selectedCar && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          onClick={(e) => { if (e.target === e.currentTarget) setSelectedCar(null); }}
+        >
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-amber-500/40 bg-[#111319] text-zinc-100 shadow-2xl">
+            <div className="relative h-64 w-full bg-zinc-950 sm:h-80">
+              <img
+                src={resolveProductImage(selectedCar.image_url, selectedCar.name)}
+                alt={selectedCar.name}
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111319] via-transparent to-black/30" />
+              <button
+                type="button"
+                onClick={() => setSelectedCar(null)}
+                className="absolute right-4 top-4 rounded-xl border border-white/20 bg-zinc-950/80 px-3 py-1.5 text-xs font-black text-white hover:border-amber-400"
+              >
+                Fechar ✕
+              </button>
+              <span className="absolute bottom-3 left-4 rounded-lg bg-emerald-500/20 border border-emerald-500/40 px-3 py-1 text-xs font-bold text-emerald-300">
+                ✓ Laudo Cautelar 100% Aprovado
+              </span>
+            </div>
+
+            <div className="p-5 sm:p-6">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-800 pb-4">
+                <div>
+                  <h2 className="text-xl font-black text-white sm:text-2xl">{selectedCar.name}</h2>
+                  <p className="mt-1 text-xs font-semibold text-amber-400">Pronta entrega • Garantia Carbon Motors</p>
+                </div>
+                <div className="text-right">
+                  {hasPromo(selectedCar) && (
+                    <p className="text-xs text-zinc-500 line-through">{formatBRL(selectedCar.price_cents)}</p>
+                  )}
+                  <p className="text-2xl font-black text-amber-400">{formatBRL(effectivePriceCents(selectedCar))}</p>
+                  <p className="text-[11px] text-zinc-400">
+                    ou 30% entrada + 48x {formatBRL(Math.round((effectivePriceCents(selectedCar) * 0.7) / 48))}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-4">
+                <h3 className="text-xs font-black uppercase tracking-wider text-zinc-400">
+                  Ficha Técnica, Opcionais &amp; Histórico
+                </h3>
+                <div className="mt-2 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 text-sm leading-relaxed whitespace-pre-line text-zinc-200">
+                  {cleanStr(selectedCar.description) || "Veículo revisado com manual, chave reserva e perícia cautelar aprovada."}
+                </div>
+
+                {selectedCar.description && selectedCar.description.includes("•") && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {cleanStr(selectedCar.description)
+                      .split("•")
+                      .map((item) => item.trim())
+                      .filter(Boolean)
+                      .map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-300"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCar(null)}
+                  className="rounded-xl border border-zinc-700 bg-zinc-900 py-3 text-xs font-bold uppercase text-zinc-300 hover:border-zinc-500"
+                >
+                  Voltar ao Estoque
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const car = selectedCar;
+                    setSelectedCar(null);
+                    addToGarage(car);
+                  }}
+                  className="rounded-xl bg-amber-500 py-3 text-xs font-black uppercase text-zinc-950 shadow-[0_0_20px_rgba(245,158,11,0.4)] hover:brightness-110"
+                >
+                  Tenho Interesse / Proposta →
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       )}
 

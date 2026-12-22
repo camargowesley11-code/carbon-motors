@@ -620,7 +620,7 @@ function FarmaAdmin() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 ">
           <form onSubmit={saveEdit} className="w-full max-w-md space-y-4 rounded-3xl border border-[#F59E0B]/50 bg-[#111318] p-6 shadow-2xl">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-black text-white">Editar Oferta & Imagem</h2>
+              <h2 className="text-base font-black text-white">Editar Veículo & Foto</h2>
               <button type="button" onClick={() => setEditing(null)} className="text-slate-400 hover:text-white"><X className="h-5 w-5" /></button>
             </div>
             <div className="flex items-center gap-3">
@@ -638,7 +638,7 @@ function FarmaAdmin() {
               <input value={editName} onChange={(e) => setEditName(e.target.value)} required className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-slate-400">Descri??o curta</label>
+              <label className="mb-1 block text-xs text-slate-400">Ficha Técnica & Opcionais (Ano, KM, Câmbio, Opcionais...)</label>
               <input value={editDesc} onChange={(e) => setEditDesc(e.target.value)} className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
             </div>
             <div className="grid grid-cols-2 gap-3">
