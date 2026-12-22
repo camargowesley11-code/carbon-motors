@@ -312,7 +312,7 @@ function FarmaHome() {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-zinc-800/80 bg-[#12141A]/80 px-4 py-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Unidade:</span>
-              {data.units.map((u) => {
+              {data.units.filter((u, i, arr) => arr.findIndex((x) => x.name.trim().toLowerCase() === u.name.trim().toLowerCase()) === i).map((u) => {
                 const active = u.id === unit?.id;
                 return (
                   <button
