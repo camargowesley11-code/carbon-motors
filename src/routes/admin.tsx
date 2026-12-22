@@ -391,7 +391,7 @@ function FarmaAdmin() {
       in_cylinder: true,
       sort_order: 1,
     }); const error = null;
-    toast.success("Veículo adicionado com sucesso!"); } catch (err: any) { toast.error("Erro: " + (err?.message || "falha ao salvar")); return; }
+    toast.success("Veículo adicionado com sucesso!"); qc.invalidateQueries({ queryKey: ["admin-farma-data"] }); qc.invalidateQueries({ queryKey: ["storefront"] }); } catch (err: any) { toast.error("Erro: " + (err?.message || "falha ao salvar")); return; }
     setNewName(""); setNewDesc("");
     setNewPrice("");
     setNewPromo("");
