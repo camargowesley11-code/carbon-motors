@@ -28,7 +28,14 @@ export const Route = createFileRoute("/")({
   component: FarmaHome,
 });
 
-const cleanStr = (s?: string | null) => (s || "").replace(/\u00c3\u00a1/g, "?").replace(/\u00c3\u00a0/g, "?").replace(/\u00c3\u00a2/g, "?").replace(/\u00c3\u00a3/g, "?").replace(/\u00c3\u00a9/g, "?").replace(/\u00c3\u00aa/g, "?").replace(/\u00c3\u00ad/g, "?").replace(/\u00c3\u00b3/g, "?").replace(/\u00c3\u00b4/g, "?").replace(/\u00c3\u00b5/g, "?").replace(/\u00c3\u00ba/g, "?").replace(/\u00c3\u00a7/g, "?").replace(/\u00e2\u20ac\u201d/g, "?").replace(/\u00e2\u20ac\u201c/g, "?");
+const cleanStr = (s?: string | null) => (s || "")
+    .replace(/P\?tio/g, "Pátio")
+    .replace(/S\?b/g, "Sáb")
+    .replace(/\?s /g, "às ")
+    .replace(/ \? /g, " — ")
+    .replace(/\u00e2\u20ac\u00a2|â€¢/g, "•")
+    .replace(/\?/g, "•")
+    .replace(/\uFFFD/g, "•");
 
 const fixDbText = (s?: string | null) => (s || "")
   .replace(/P\?tio/g, "P?tio")

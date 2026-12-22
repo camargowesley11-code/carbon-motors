@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Gauge, Plus, ShieldCheck } from "lucide-react";
+import { Calendar, Plus, ShieldCheck } from "lucide-react";
 import { resolveProductImage } from "@/lib/product-images";
 import { discountPercent, effectivePriceCents, formatBRL, hasPromo, type Product } from "@/lib/store";
 
@@ -8,127 +7,88 @@ interface Cylinder3DProps {
   onAdd: (product: Product) => void;
 }
 
+const cleanSpecs = (s?: string | null) =>
+  (s || "")
+    .replace(/\u00e2\u20ac\u00a2|â€¢/g, "•")
+    .replace(/Autom\?tico/gi, "Automático")
+    .replace(/\?/g, "•");
+
 export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
-  const [angle, setAngle] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  const items = products.slice(0, 8);
-  const count = Math.max(items.length, 1);
-  const step = 360 / count;
-  const radius = count <= 4 ? 235 : 300;
-
-  useEffect(() => {
-    if (paused || items.length <= 1) return;
-    const id = setInterval(() => setAngle((a) => a - 0.35), 25);
-    return () => clearInterval(id);
-  }, [paused, items.length]);
-
-  if (items.length === 0) return null;
+  const featured = products.slice(0, 3);
+  if (featured.length === 0) return null;
 
   return (
-    <section
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      className="relative my-5 overflow-hidden rounded-3xl border border-amber-500/25 bg-gradient-to-b from-[#14161D] via-[#0E1015] to-[#0A0B0E] px-4 py-6 shadow-[0_20px_60px_rgba(0,0,0,0.75)]"
-    >
-      <div className="mb-4 flex items-center justify-between">
+    <section className="my-5">
+      <div className="mb-3 flex items-center justify-between">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest text-amber-400">
-              <Gauge className="h-3 w-3" /> Showroom 360°
-            </span>
-            <span className="text-[11px] font-semibold text-zinc-400">Estoque Selecionado</span>
-          </div>
-          <h2 className="mt-1 text-lg font-black tracking-tight text-white sm:text-xl">
-            Destaques em <span className="text-amber-400">Exposição</span>
-          </h2>
+          <span className="text-[11px] font-black uppercase tracking-widest text-amber-400">
+            Seleção Premium
+          </span>
+          <h2 className="text-lg font-black text-white sm:text-xl">Destaques do Pátio</h2>
         </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setAngle((a) => a + step)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900/90 text-zinc-200 transition hover:border-amber-500 hover:text-amber-400"
-            aria-label="Anterior"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setAngle((a) => a - step)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900/90 text-zinc-200 transition hover:border-amber-500 hover:text-amber-400"
-            aria-label="Próximo"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
+        <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-bold text-emerald-400">
+          Laudo Cautelar Aprovado
+        </span>
       </div>
 
-      <div className="relative mx-auto flex h-[365px] pt-6 w-full items-center justify-center" style={{ perspective: "1100px" }}>
-        <div
-          className="relative h-[275px] w-[225px] transition-transform duration-300 ease-out"
-          style={{
-            transformStyle: "preserve-3d",
-            transform: `rotateY(${angle}deg)`,
-          }}
-        >
-          {items.map((product, i) => {
-            const promo = hasPromo(product);
-            const off = discountPercent(product);
-            const finalCents = effectivePriceCents(product);
-            const parcela60x = Math.round((finalCents * 0.7) / 48);
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {featured.map((car) => {
+          const finalCents = effectivePriceCents(car);
+          const promo = hasPromo(car);
+          const off = discountPercent(car);
+          const parcela = Math.round((finalCents * 0.7) / 48);
 
-            return (
-              <div
-                key={product.id}
-                className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-700/80 bg-[#151821] p-2.5 shadow-[0_12px_35px_rgba(0,0,0,0.85)]"
-                style={{
-                  transform: `rotateY(${i * step}deg) translateZ(${radius}px)`,
-                  backfaceVisibility: "hidden",
-                }}
-              >
-                <div className="relative h-32 w-full overflow-hidden rounded-xl bg-zinc-900">
+          return (
+            <div
+              key={car.id}
+              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800 bg-[#12141B] shadow-lg transition hover:border-amber-500/60"
+            >
+              <div>
+                <div className="relative h-48 w-full overflow-hidden bg-zinc-950">
                   <img
-                    src={resolveProductImage(product.image_url, product.name)}
-                    alt={product.name}
-                    className="h-full w-full object-cover"
+                    src={resolveProductImage(car.image_url, car.name)}
+                    alt={car.name}
+                    className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#12141B] via-transparent to-transparent" />
                   {promo && off > 0 ? (
-                    <span className="absolute left-2 top-2 rounded-md bg-amber-500 px-2 py-0.5 text-[10px] font-black text-zinc-950 shadow">
-                      -{off}% FEIRÃO
+                    <span className="absolute left-3 top-3 rounded-md bg-amber-500 px-2.5 py-0.5 text-[10px] font-black text-zinc-950">
+                      -{off}% OFERTA
                     </span>
                   ) : (
-                    <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-md bg-zinc-950/80 px-2 py-0.5 text-[10px] font-bold text-emerald-400 backdrop-blur">
-                      <ShieldCheck className="h-3 w-3" /> Laudo OK
+                    <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-md bg-zinc-950/80 px-2 py-0.5 text-[10px] font-bold text-emerald-400 backdrop-blur">
+                      <ShieldCheck className="h-3 w-3" /> Periciado
                     </span>
                   )}
                 </div>
 
-                <div className="mt-2 flex-1">
-                  <h3 className="line-clamp-1 text-xs font-extrabold text-white">{product.name}</h3>
-                  <p className="mt-0.5 line-clamp-1 text-[10px] text-zinc-400">{(product.description || "").replace(/\u00e2\u20ac\u00a2|â€¢/g, "•").replace(/Autom\?tico/gi, "Automático").replace(/\?/g, "•")}</p>
-                </div>
-
-                <div className="mt-1.5 flex items-end justify-between border-t border-zinc-800 pt-2">
-                  <div>
-                    <p className="text-[10px] font-semibold text-zinc-400">
-                      ou 48x <span className="text-zinc-200">{formatBRL(parcela60x)}</span>
-                    </p>
-                    <p className="text-sm font-black text-amber-400">{formatBRL(finalCents)}</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onAdd(product)}
-                    className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500 text-zinc-950 shadow transition hover:scale-105"
-                    aria-label={`Tenho interesse em ${product.name}`}
-                  >
-                    <Plus className="h-4 w-4 stroke-[3]" />
-                  </button>
+                <div className="p-4">
+                  <h3 className="line-clamp-1 text-base font-black text-white">{car.name}</h3>
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-zinc-400">
+                    <Calendar className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+                    <span className="line-clamp-1">{cleanSpecs(car.description)}</span>
+                  </p>
                 </div>
               </div>
-            );
-          })}
-        </div>
+
+              <div className="flex items-center justify-between border-t border-zinc-800/80 px-4 py-3">
+                <div>
+                  <p className="text-[11px] text-zinc-400">
+                    ou 48x <span className="font-bold text-zinc-200">{formatBRL(parcela)}</span>
+                  </p>
+                  <p className="text-lg font-black text-amber-400">{formatBRL(finalCents)}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onAdd(car)}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-black uppercase text-zinc-950 transition hover:brightness-105"
+                >
+                  <Plus className="h-4 w-4 stroke-[3]" /> Proposta
+                </button>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );
