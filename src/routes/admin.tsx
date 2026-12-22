@@ -639,7 +639,7 @@ function FarmaAdmin() {
             </div>
             <div>
               <label className="mb-1 block text-xs text-slate-400">Ficha Técnica & Opcionais (Ano, KM, Câmbio, Opcionais...)</label>
-              <textarea value={editDesc} onChange={(e) => setEditDesc(e.target.value)} rows={4} placeholder="Ex: 2023/2024 • 18.500 km • Automático CVT • Teto Solar • Bancos em Couro • Laudo 100% Aprovado..." className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none" /> setEditDesc(e.target.value)} className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
+              <textarea value={editDesc} onChange={(e) => setEditDesc(e.target.value)} rows={4} placeholder="Ex: 2023/2024 • 18.500 km • Automático CVT • Teto Solar • Bancos em Couro • Laudo 100% Aprovado..." className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
