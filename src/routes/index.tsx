@@ -53,6 +53,7 @@ function FarmaHome() {
   
   const [payment, setPayment] = useState<string>("À Vista / Pix");
   const [activeTab, setActiveTab] = useState<number>(0);
+  const [heroSlide, setHeroSlide] = useState<number>(0);
 
   const unit = useMemo(
     () => data.units.find((u) => u.id === selectedUnitId) || data.units[0],
@@ -145,49 +146,94 @@ function FarmaHome() {
 
         </header>
       {/* Hero Full-Width Cinemático estilo Renault */}
-      <section className="relative h-[420px] w-full overflow-hidden border-b border-zinc-800 bg-zinc-950 sm:h-[480px]">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster="https://unsplash.com"
-          className="h-full w-full object-cover opacity-65"
-        >
-          <source src="https://mixkit.co" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#090A0D] via-[#090A0D]/75 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090A0D] via-transparent to-black/30" />
+      <section className="relative h-[440px] w-full overflow-hidden border-b border-zinc-800 bg-[#090A0D] sm:h-[520px]">
+        <style>{`
+          @keyframes heroKenBurns {
+            0% { transform: scale(1) translate3d(0, 0, 0); }
+            100% { transform: scale(1.12) translate3d(-2%, -1%, 0); }
+          }
+        `}</style>
 
-        <div className="relative z-10 mx-auto flex h-full max-w-6xl flex-col justify-center px-4">
-          <span className="w-fit rounded-full border border-amber-500/40 bg-amber-500/15 px-3.5 py-1 text-[11px] font-black uppercase tracking-widest text-amber-300">
-            CARBON MOTORS • SHOWROOM DIGITAL
-          </span>
-          <h1 className="mt-3 max-w-2xl text-3xl font-black uppercase leading-none tracking-tight text-white sm:text-5xl">
-            DIRIJA O SEU PRÓXIMO <span className="text-amber-400">SEMINOVO</span> COM TOTAL SEGURANÇA
-          </h1>
-          <p className="mt-3 max-w-lg text-xs leading-relaxed text-zinc-300 sm:text-sm">
-            Veículos selecionados com laudo cautelar 100% aprovado, financiamento facilitado em até 60x e avaliação justa do seu usado na troca.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href="#vitrine-destaques"
-              className="rounded-xl bg-amber-500 px-6 py-3 text-xs font-black uppercase tracking-wider text-zinc-950 shadow-[0_0_25px_rgba(245,158,11,0.4)] transition hover:brightness-110"
-            >
-              Explorar Veículos
-            </a>
-            <a
-              href={rxLink || "#"}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-xs font-black uppercase tracking-wider text-white transition hover:border-amber-400 hover:text-amber-400"
-            >
-              Avaliar Meu Usado
-            </a>
+        {[
+          {
+            img: "https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1000&q=80",
+            tag: "SHOWROOM DIGITAL • PAPANDUVA & REGIÃO",
+            title: "DIRIJA O SEU PRÓXIMO SEMINOVO COM TOTAL SEGURANÇA",
+            sub: "Estoque selecionado com laudo cautelar 100% aprovado, garantia de motor e câmbio e aprovação de crédito na hora.",
+          },
+          {
+            img: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1000&q=80",
+            tag: "CONDIÇÕES EXCLUSIVAS • FINANCIAMENTO 60X",
+            title: "AS MELHORES TAXAS E SEU USADO VALE COMO ENTRADA",
+            sub: "Avaliação transparente baseada no mercado real com troco na troca e quitação imediata do seu financiamento atual.",
+          },
+          {
+            img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80",
+            tag: "QUALIDADE COMPROVADA • PERÍCIA 360°",
+            title: "PROCEDÊNCIA GARANTIDA EM CADA DETALHE",
+            sub: "Veículos revisados, higienizados e prontos para entrega imediata nas unidades Centro e Pátio BR-116.",
+          },
+        ].map((slide, i) => (
+          <div
+            key={slide.tag}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+              heroSlide === i ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+            }`}
+          >
+            <img
+              src={slide.img}
+              alt={slide.title}
+              style={heroSlide === i ? { animation: "heroKenBurns 9s ease-out forwards" } : undefined}
+              className="h-full w-full object-cover opacity-55"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#090A0D] via-[#090A0D]/75 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#090A0D] via-transparent to-black/40" />
+
+            <div className="relative z-10 mx-auto flex h-full max-w-6xl flex-col justify-center px-4">
+              <span className="w-fit rounded-full border border-amber-500/45 bg-amber-500/15 px-3.5 py-1 text-[11px] font-black uppercase tracking-widest text-amber-300">
+                {slide.tag}
+              </span>
+              <h1 className="mt-3 max-w-2xl text-3xl font-black uppercase leading-tight tracking-tight text-white sm:text-5xl">
+                {slide.title}
+              </h1>
+              <p className="mt-3 max-w-xl text-xs leading-relaxed text-zinc-300 sm:text-sm">
+                {slide.sub}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="#vitrine-destaques"
+                  className="rounded-xl bg-amber-500 px-6 py-3 text-xs font-black uppercase tracking-wider text-zinc-950 shadow-[0_0_25px_rgba(245,158,11,0.45)] transition hover:brightness-110"
+                >
+                  Explorar Veículos
+                </a>
+                <a
+                  href={rxLink || "#"}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-xl border border-white/25 bg-zinc-950/60 px-6 py-3 text-xs font-black uppercase tracking-wider text-white transition hover:border-amber-400 hover:text-amber-400"
+                >
+                  Avaliar Meu Usado
+                </a>
+              </div>
+            </div>
           </div>
+        ))}
+
+        {/* Controles e indicadores do Hero estilo Renault */}
+        <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
+          {[0, 1, 2].map((i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => setHeroSlide(i)}
+              className={`h-1.5 rounded-full transition-all duration-500 ${
+                heroSlide === i ? "w-10 bg-amber-400 shadow-[0_0_10px_#fbbf24]" : "w-3 bg-white/35 hover:bg-white/70"
+              }`}
+              aria-label={`Banner ${i + 1}`}
+            />
+          ))}
         </div>
       </section>
-
 
       <main className="relative z-10 mx-auto max-w-5xl px-4 pt-6">
         <section className="mb-6 overflow-hidden rounded-3xl border border-amber-500/30 bg-gradient-to-r from-[#161923] via-[#11131A] to-[#0D0F14] p-5 shadow-xl sm:p-7">
@@ -423,17 +469,17 @@ function FarmaHome() {
             <div className="relative h-64 overflow-hidden rounded-2xl bg-zinc-950 sm:h-80 lg:col-span-7">
               {[
                 {
-                  img: "https://unsplash.com",
+                  img: "https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1000&q=80",
                   title: "Laudo Cautelar 100% Aprovado",
                   desc: "Todos os veículos do pátio passam por inspeção estrutural rigorosa, leitura eletrônica de módulos, verificação de pintura e histórico documental completo antes de serem anunciados.",
                 },
                 {
-                  img: "https://unsplash.com",
+                  img: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1000&q=80",
                   title: "Avaliação Justa & Aprovação Rápida",
                   desc: "Recebemos seu veículo usado como entrada com avaliação transparente baseada no mercado real e financiamento nos principais bancos em até 60x com taxas competitivas.",
                 },
                 {
-                  img: "https://unsplash.com",
+                  img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80",
                   title: "Garantia de Motor & Câmbio",
                   desc: "Saia da loja com tranquilidade total: revisões preventivas realizadas antes da entrega e suporte dedicado de pós-venda em Papanduva e região.",
                 },
