@@ -66,11 +66,14 @@ function FarmaAdmin() {
     queryKey: ["admin-farma-data"],
     enabled: Boolean(sessionQuery.data),
     queryFn: async () => {
-      const [u, c, p] = await Promise.all([
-        supabase.from("units").select("*").order("sort_order"),
-        supabase.from("categories").select("*").order("sort_order"),
-        supabase.from("products").select("*").order("sort_order").order("name"),
+      const [uData, cData, pData] = await Promise.all([
+        authFetch("units?select=*&order=sort_order"),
+        authFetch("categories?select=*&order=sort_order"),
+        authFetch("products?select=*&order=sort_order,name"),
       ]);
+      const u = { data: uData };
+      const c = { data: cData };
+      const p = { data: pData };
       return {
         units: u.data && u.data.length > 0 ? u.data : DEMO_UNITS,
         categories: c.data && c.data.length > 0 ? c.data : DEMO_CATEGORIES,

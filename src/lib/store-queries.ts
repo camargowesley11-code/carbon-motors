@@ -26,11 +26,15 @@ export const storefrontQuery = queryOptions({
   queryKey: ["storefront"],
   staleTime: 0,
   queryFn: async () => {
-    const [uRes, cRes, pRes] = await Promise.all([
-      supabase.from("units").select("*").order("sort_order"),
-      supabase.from("categories").select("*").order("sort_order"),
-      supabase.from("products").select("*").eq("is_active", true).order("sort_order").order("name"),
+    const h = { apikey: "sb_publishable_z9TxYnawXcLtvB9zwSSBUg_QVVeiLPg" };
+    const [uJson, cJson, pJson] = await Promise.all([
+      fetch("https://vskmfytezwwcdzcvziij.supabase.co/rest/v1/units?select=*&order=sort_order", { headers: h }).then(r => r.json()).catch(() => []),
+      fetch("https://vskmfytezwwcdzcvziij.supabase.co/rest/v1/categories?select=*&order=sort_order", { headers: h }).then(r => r.json()).catch(() => []),
+      fetch("https://vskmfytezwwcdzcvziij.supabase.co/rest/v1/products?select=*&is_active=eq.true&order=sort_order,name", { headers: h }).then(r => r.json()).catch(() => []),
     ]);
+    const uRes = { data: Array.isArray(uJson) ? uJson : [] };
+    const cRes = { data: Array.isArray(cJson) ? cJson : [] };
+    const pRes = { data: Array.isArray(pJson) ? pJson : [] };
 
     const dbProducts = (pRes.data || []) as Product[];
     return {
