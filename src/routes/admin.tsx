@@ -157,15 +157,15 @@ function FarmaAdmin() {
           const img = new Image();
       img.onload = () => {
         const canvas = document.createElement("canvas");
-        const max = 600;
+        const max = 1400;
         const scale = Math.min(1, max / Math.max(img.width, img.height));
         canvas.width = img.width * scale;
         canvas.height = img.height * scale;
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        stripSolidBackground(canvas);
-        setter(canvas.toDataURL("image/png"));
+        // foto original preservada sem recorte
+        setter(canvas.toDataURL("image/jpeg", 0.92));
       };
       img.src = String(reader.result);
     };
