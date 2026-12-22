@@ -75,14 +75,22 @@ function FarmaAdmin() {
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     const resAuth = isSignUp
-      ? await supabase.auth.signUp({ email, password })
-      : await supabase.auth.signInWithPassword({ email, password });
-    const error = resAuth.error;
+      ? await supabase.auth.signUp({ email: email.trim(), password })
+      : await supabase.auth.signInWithPassword({ email: email.trim(), password });
+
+    if (resAuth.error) {
+      toast.error(resAuth.error.message || "E-mail ou senha inválidos.");
+      return;
+    }
+
     if (resAuth.data?.session?.access_token) {
       localStorage.setItem("ac_farma_token", resAuth.data.session.access_token);
+      toast.success("Bem-vindo ao painel Carbon Motors!");
+      await qc.refetchQueries({ queryKey: ["admin-session"] });
+      window.location.reload();
+    } else if (isSignUp) {
+      toast.info("Conta criada! Verifique o código no seu e-mail ou desative Confirm Email no Supabase.");
     }
-    toast.success(isSignUp ? "Conta criada! Verifique o c?digo se solicitado." : "Bem-vindo ao painel Carbon Motors!");
-    qc.invalidateQueries({ queryKey: ["admin-session"] });
   };
 
   const updateUnit = useMutation({
@@ -414,7 +422,7 @@ function FarmaAdmin() {
             <BrandCross className="h-7 w-7 text-[#D97706]" />
             <div>
               <h1 className="text-lg font-black">Painel Carbon Motors</h1>
-              <p className="text-xs text-slate-400">Gest?o das Unidades e Ofertas</p>
+              <p className="text-xs text-slate-400">Gestão das Unidades e Ofertas</p>
             </div>
           </div>
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Seu e-mail" className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm" />
