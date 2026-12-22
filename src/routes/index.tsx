@@ -597,13 +597,13 @@ function FarmaHome() {
           onClick={(e) => { if (e.target === e.currentTarget) setSelectedCar(null); }}
         >
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-amber-500/40 bg-[#111319] text-zinc-100 shadow-2xl">
-            <div className="relative h-64 w-full bg-zinc-950 sm:h-80">
+            <div className="relative flex h-72 w-full items-center justify-center bg-zinc-900 sm:h-96">
               <img
                 src={resolveProductImage(selectedCar.image_url, selectedCar.name)}
                 alt={selectedCar.name}
                 className="h-full w-full object-cover"
               />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#111319] to-transparent" />
+              
               <button
                 type="button"
                 onClick={() => setSelectedCar(null)}
