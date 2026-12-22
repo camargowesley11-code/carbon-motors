@@ -253,7 +253,7 @@ function FarmaHome() {
                 </div>
 
                 <div className="relative h-24 w-36 shrink-0 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
-                  <img src={resolveProductImage(product.image_url, product.name)} alt={product.name} className="h-full w-full object-cover" />
+                  <img src={resolveProductImage(product.image_url, product.name)} alt={product.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
                   <button
                     type="button"
                     onClick={() => addToCart(product)}
