@@ -488,7 +488,7 @@ function FarmaAdmin() {
               tab === "products" ? "bg-[#F59E0B] text-slate-950" : "border border-slate-800 bg-slate-900 text-slate-300"
             }`}
           >
-            <Tag className="h-4 w-4" /> Produtos & Cilindro 3D
+            <Tag className="h-4 w-4" /> Produtos & Destaque
           </button>
         </div>
 
@@ -551,9 +551,9 @@ function FarmaAdmin() {
                 />
               </div>
               <div className="grid gap-3 sm:grid-cols-4">
-                <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Nome do produto" className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm sm:col-span-2" />
-                <input value={newPrice} onChange={(e) => setNewPrice(e.target.value)} placeholder="Pre?o normal (ex: 49,90)" className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
-                <input value={newPromo} onChange={(e) => setNewPromo(e.target.value)} placeholder="Pre?o promo (opcional)" className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
+                <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Modelo / Versão (ex: Honda Civic Touring 1.5)" className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm sm:col-span-2" />
+                <input value={newPrice} onChange={(e) => setNewPrice(e.target.value)} placeholder="Preço normal (ex: 49,90)" className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
+                <input value={newPromo} onChange={(e) => setNewPromo(e.target.value)} placeholder="Valor Feirão (opcional)" className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 {newImage && <img src={newImage} alt="Preview" className="h-10 w-10 rounded-lg border border-[#F97316] object-contain bg-slate-900/80 p-1" />}
@@ -595,7 +595,7 @@ function FarmaAdmin() {
                   <div className="flex items-center gap-3">
                     <label className="flex items-center gap-1.5 text-xs text-slate-300">
                       <Switch checked={p.in_cylinder} onCheckedChange={(in_cylinder) => updateProduct.mutate({ id: p.id, patch: { in_cylinder } })} />
-                      Cilindro 3D
+                      Destaque
                     </label>
                     <label className="flex items-center gap-1.5 text-xs text-slate-300">
                       <Switch checked={p.is_active} onCheckedChange={(is_active) => updateProduct.mutate({ id: p.id, patch: { is_active } })} />
@@ -642,11 +642,11 @@ function FarmaAdmin() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block text-xs text-slate-400">Pre?o Normal (R$)</label>
+                <label className="mb-1 block text-xs text-slate-400">Preço Normal (R$)</label>
                 <input value={editPrice} onChange={(e) => setEditPrice(e.target.value)} required className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
               </div>
               <div>
-                <label className="mb-1 block text-xs text-slate-400">Pre?o Promo (R$)</label>
+                <label className="mb-1 block text-xs text-slate-400">Preço Promo (R$)</label>
                 <input value={editPromo} onChange={(e) => setEditPromo(e.target.value)} placeholder="Opcional" className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm" />
               </div>
             </div>
