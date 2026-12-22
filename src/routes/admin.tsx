@@ -71,9 +71,9 @@ function FarmaAdmin() {
         supabase.from("products").select("*").order("sort_order").order("name"),
       ]);
       return {
-        units: uRes.data && uRes.data.length > 0 ? uRes.data : DEMO_UNITS,
-        categories: cRes.data && cRes.data.length > 0 ? cRes.data : DEMO_CATEGORIES,
-        products: pRes.data && pRes.data.length > 0 ? pRes.data : DEMO_PRODUCTS,
+        units: u.data && u.data.length > 0 ? u.data : DEMO_UNITS,
+        categories: c.data && c.data.length > 0 ? c.data : DEMO_CATEGORIES,
+        products: p.data && p.data.length > 0 ? p.data : DEMO_PRODUCTS,
       };
     },
   });
