@@ -179,6 +179,7 @@ function FarmaHome() {
           </div>
         )}
 
+        <Cylinder3D products={cylinderItems} onAdd={addToCart} />
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <a
             href={rxLink || "#"}
@@ -217,7 +218,7 @@ function FarmaHome() {
           </a>
         </div>
 
-        <Cylinder3D products={cylinderItems} onAdd={addToCart} />
+        
         <div className="mb-6 space-y-3">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -275,7 +276,7 @@ function FarmaHome() {
                     </span>
                   )}
                   <h3 className="line-clamp-1 text-sm font-bold text-white sm:text-base">{product.name}</h3>
-                  <p className="mt-0.5 line-clamp-2 text-xs text-slate-400">{product.description}</p>
+                  <p className="mt-0.5 line-clamp-2 text-xs text-slate-400">{(product.description || "").replace(/\u00e2\u20ac\u00a2|â€¢/g, "•").replace(/Autom\?tico/gi, "Automático").replace(/\?/g, "•")}</p>
                   <div className="mt-2 flex items-baseline gap-2">
                     <span className="text-base font-black text-[#FBBF24]">{formatBRL(effectivePriceCents(product))}</span>
                     {promo && <span className="text-xs text-slate-500 line-through">{formatBRL(product.price_cents)}</span>}

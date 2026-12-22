@@ -15,7 +15,7 @@ export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
   const items = products.slice(0, 8);
   const count = Math.max(items.length, 1);
   const step = 360 / count;
-  const radius = count <= 4 ? 220 : 285;
+  const radius = count <= 4 ? 260 : 350;
 
   useEffect(() => {
     if (paused || items.length <= 1) return;
@@ -66,7 +66,7 @@ export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
 
       <div className="relative mx-auto flex h-[310px] w-full items-center justify-center" style={{ perspective: "1100px" }}>
         <div
-          className="relative h-[275px] w-[225px] transition-transform duration-300 ease-out"
+          className="relative h-[275px] w-[240px] transition-transform duration-300 ease-out"
           style={{
             transformStyle: "preserve-3d",
             transform: `rotateY(${angle}deg)`,
@@ -106,7 +106,7 @@ export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
 
                 <div className="mt-2 flex-1">
                   <h3 className="line-clamp-1 text-xs font-extrabold text-white">{product.name}</h3>
-                  <p className="mt-0.5 line-clamp-1 text-[10px] text-zinc-400">{product.description}</p>
+                  <p className="mt-0.5 line-clamp-1 text-[10px] text-zinc-400">{(product.description || "").replace(/\u00e2\u20ac\u00a2|â€¢/g, "•").replace(/Autom\?tico/gi, "Automático").replace(/\?/g, "•")}</p>
                 </div>
 
                 <div className="mt-1.5 flex items-end justify-between border-t border-zinc-800 pt-2">
