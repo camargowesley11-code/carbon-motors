@@ -383,7 +383,7 @@ function FarmaAdmin() {
     try { await authFetch("products", "POST", {
       name: newName.trim(),
       description: newDesc.trim() || "Oferta especial Carbon Motors",
-      category_id: newCat || adminData.data?.categories[0]?.id || null,
+      category_id: [newCat, adminData.data?.categories[0]?.id].find((id) => typeof id === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) || null,
       price_cents: pCents,
       promo_price_cents: promoCents,
       image_url: newImage.trim() || null,
