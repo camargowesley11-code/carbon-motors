@@ -52,6 +52,7 @@ function FarmaHome() {
   const tradeRef = useRef<HTMLInputElement>(null);
   
   const [payment, setPayment] = useState<string>("À Vista / Pix");
+  const [activeTab, setActiveTab] = useState<number>(0);
 
   const unit = useMemo(
     () => data.units.find((u) => u.id === selectedUnitId) || data.units[0],
@@ -143,6 +144,50 @@ function FarmaHome() {
         </div>
 
         </header>
+      {/* Hero Full-Width Cinemático estilo Renault */}
+      <section className="relative h-[420px] w-full overflow-hidden border-b border-zinc-800 bg-zinc-950 sm:h-[480px]">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          poster="https://unsplash.com"
+          className="h-full w-full object-cover opacity-65"
+        >
+          <source src="https://mixkit.co" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#090A0D] via-[#090A0D]/75 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090A0D] via-transparent to-black/30" />
+
+        <div className="relative z-10 mx-auto flex h-full max-w-6xl flex-col justify-center px-4">
+          <span className="w-fit rounded-full border border-amber-500/40 bg-amber-500/15 px-3.5 py-1 text-[11px] font-black uppercase tracking-widest text-amber-300">
+            CARBON MOTORS • SHOWROOM DIGITAL
+          </span>
+          <h1 className="mt-3 max-w-2xl text-3xl font-black uppercase leading-none tracking-tight text-white sm:text-5xl">
+            DIRIJA O SEU PRÓXIMO <span className="text-amber-400">SEMINOVO</span> COM TOTAL SEGURANÇA
+          </h1>
+          <p className="mt-3 max-w-lg text-xs leading-relaxed text-zinc-300 sm:text-sm">
+            Veículos selecionados com laudo cautelar 100% aprovado, financiamento facilitado em até 60x e avaliação justa do seu usado na troca.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href="#vitrine-destaques"
+              className="rounded-xl bg-amber-500 px-6 py-3 text-xs font-black uppercase tracking-wider text-zinc-950 shadow-[0_0_25px_rgba(245,158,11,0.4)] transition hover:brightness-110"
+            >
+              Explorar Veículos
+            </a>
+            <a
+              href={rxLink || "#"}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-xs font-black uppercase tracking-wider text-white transition hover:border-amber-400 hover:text-amber-400"
+            >
+              Avaliar Meu Usado
+            </a>
+          </div>
+        </div>
+      </section>
+
 
       <main className="relative z-10 mx-auto max-w-5xl px-4 pt-6">
         <section className="mb-6 overflow-hidden rounded-3xl border border-amber-500/30 bg-gradient-to-r from-[#161923] via-[#11131A] to-[#0D0F14] p-5 shadow-xl sm:p-7">
@@ -348,6 +393,104 @@ function FarmaHome() {
           <p className="font-bold text-zinc-300">CARBON MOTORS • Seminovos Selecionados &amp; Consultoria Automotiva</p>
           <p className="mt-1">Papanduva — SC • Atendimento Segunda a Sexta 08h às 18h30 | Sábado 08h às 13h</p>
         </footer>
+      
+        {/* Seção Editorial com Abas Interativas estilo Renault */}
+        <section className="mt-12 overflow-hidden rounded-3xl border border-zinc-800 bg-[#111319] p-5 sm:p-8">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-zinc-800 pb-4">
+            <div>
+              <span className="text-[11px] font-black uppercase tracking-widest text-amber-400">Padrão Carbon Motors</span>
+              <h2 className="mt-1 text-2xl font-black text-white sm:text-3xl">Excelência em cada detalhe</h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {["Perícia Cautelar 360°", "Troca & Financiamento", "Garantia & Pós-Venda"].map((label, i) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => setActiveTab(i)}
+                  className={`rounded-xl px-4 py-2 text-xs font-black uppercase tracking-wider transition-all duration-300 ${
+                    activeTab === i
+                      ? "bg-amber-500 text-zinc-950 shadow-[0_0_20px_rgba(245,158,11,0.35)]"
+                      : "border border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-700 hover:text-white"
+                  }`}
+                >
+                  0{i + 1}. {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+            <div className="relative h-64 overflow-hidden rounded-2xl bg-zinc-950 sm:h-80 lg:col-span-7">
+              {[
+                {
+                  img: "https://unsplash.com",
+                  title: "Laudo Cautelar 100% Aprovado",
+                  desc: "Todos os veículos do pátio passam por inspeção estrutural rigorosa, leitura eletrônica de módulos, verificação de pintura e histórico documental completo antes de serem anunciados.",
+                },
+                {
+                  img: "https://unsplash.com",
+                  title: "Avaliação Justa & Aprovação Rápida",
+                  desc: "Recebemos seu veículo usado como entrada com avaliação transparente baseada no mercado real e financiamento nos principais bancos em até 60x com taxas competitivas.",
+                },
+                {
+                  img: "https://unsplash.com",
+                  title: "Garantia de Motor & Câmbio",
+                  desc: "Saia da loja com tranquilidade total: revisões preventivas realizadas antes da entrega e suporte dedicado de pós-venda em Papanduva e região.",
+                },
+              ].map((tab, i) => (
+                <img
+                  key={tab.title}
+                  src={tab.img}
+                  alt={tab.title}
+                  className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${
+                    activeTab === i ? "scale-100 opacity-100" : "scale-105 opacity-0"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <div className="lg:col-span-5">
+              {activeTab === 0 && (
+                <div className="space-y-3 transition-all duration-500">
+                  <span className="inline-block rounded bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-400">Procedência Garantida</span>
+                  <h3 className="text-2xl font-black text-white">Laudo Cautelar 100% Aprovado</h3>
+                  <p className="text-sm leading-relaxed text-zinc-400">
+                    Todos os veículos do pátio passam por inspeção estrutural rigorosa, leitura eletrônica de módulos, verificação de pintura e histórico documental completo antes de serem anunciados.
+                  </p>
+                </div>
+              )}
+              {activeTab === 1 && (
+                <div className="space-y-3 transition-all duration-500">
+                  <span className="inline-block rounded bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-400">Crédito Facilitado</span>
+                  <h3 className="text-2xl font-black text-white">Avaliação Justa &amp; Aprovação Rápida</h3>
+                  <p className="text-sm leading-relaxed text-zinc-400">
+                    Recebemos seu veículo usado como entrada com avaliação transparente baseada no mercado real e financiamento nos principais bancos em até 60x com taxas competitivas.
+                  </p>
+                </div>
+              )}
+              {activeTab === 2 && (
+                <div className="space-y-3 transition-all duration-500">
+                  <span className="inline-block rounded bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-400">Tranquilidade Total</span>
+                  <h3 className="text-2xl font-black text-white">Garantia de Motor &amp; Câmbio</h3>
+                  <p className="text-sm leading-relaxed text-zinc-400">
+                    Saia da loja com tranquilidade total: revisões preventivas realizadas antes da entrega e suporte dedicado de pós-venda em Papanduva e região.
+                  </p>
+                </div>
+              )}
+
+              <div className="mt-6">
+                <a
+                  href={consultLink || "#"}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-amber-500/50 bg-amber-500/15 px-5 py-2.5 text-xs font-black uppercase text-amber-400 transition hover:bg-amber-500 hover:text-zinc-950"
+                >
+                  Falar com Consultor →
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
       {totalItems > 0 && (
