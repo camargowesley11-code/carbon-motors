@@ -46,14 +46,14 @@ export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
 
   return (
     <div
-      className="relative my-8 overflow-hidden rounded-3xl border border-[#F97316]/35 bg-[#080E17]/90 px-4 py-8 shadow-[0_0_40px_rgba(0,165,181,0.15)]"
+      className="relative my-8 overflow-hidden rounded-3xl border border-[#F59E0B]/35 bg-[#080E17]/90 px-4 py-8 shadow-[0_0_40px_rgba(0,165,181,0.15)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={() => setPaused(true)}
       onTouchEnd={() => setTimeout(() => setPaused(false), 2500)}
     >
       {/* Luzes ambientais turquesa e rubi */}
-      <div className="pointer-events-none absolute -top-20 left-1/2 h-56 w-96 -translate-x-1/2 transform-gpu rounded-full bg-[#F97316]/20 blur-3xl" />
+      <div className="pointer-events-none absolute -top-20 left-1/2 h-56 w-96 -translate-x-1/2 transform-gpu rounded-full bg-[#F59E0B]/20 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-20 left-1/2 h-48 w-80 -translate-x-1/2 transform-gpu rounded-full bg-[#D97706]/15 blur-3xl" />
 
       <div className="relative z-10 mb-2 flex items-center justify-between px-2">
@@ -63,7 +63,7 @@ export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
             SHOWROOM INTERATIVO 360°
           </span>
           <h2 className="mt-1 text-xl font-black tracking-tight text-white sm:text-2xl">
-            Destaques da Semana <span className="text-[#F97316]">Carbon Motors</span>
+            Destaques da Semana <span className="text-[#F59E0B]">Carbon Motors</span>
           </h2>
         </div>
 
@@ -72,7 +72,7 @@ export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
             type="button"
             aria-label="Girar esquerda"
             onClick={() => setAngle((a) => a + step)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F97316]/40 bg-[#F97316]/10 text-[#F97316] transition hover:bg-[#F97316] hover:text-slate-950"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B] transition hover:bg-[#F59E0B] hover:text-slate-950"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -80,7 +80,7 @@ export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
             type="button"
             aria-label="Girar direita"
             onClick={() => setAngle((a) => a - step)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F97316]/40 bg-[#F97316]/10 text-[#F97316] transition hover:bg-[#F97316] hover:text-slate-950"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B] transition hover:bg-[#F59E0B] hover:text-slate-950"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -109,7 +109,7 @@ export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
             return (
               <div
                 key={`${product.id}-${idx}`}
-                className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-[#F97316]/60 bg-[#0C1524]/90 p-3 shadow-[0_0_25px_rgba(0,165,181,0.28)] backdrop-blur-md transition-opacity duration-150"
+                className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-[#F59E0B]/60 bg-[#0C1524]/90 p-3 shadow-[0_0_25px_rgba(0,165,181,0.28)] backdrop-blur-md transition-opacity duration-150"
                 style={{
                   transform: `rotateY(${itemAngle}deg) translateZ(${radius}px)`,
                   opacity: isFront ? 1 : 0.22,
@@ -136,12 +136,12 @@ export function Cylinder3D({ products, onAdd }: Cylinder3DProps) {
                       {promo && (
                         <p className="text-[10px] text-slate-400 line-through">{formatBRL(product.price_cents)}</p>
                       )}
-                      <p className="text-sm font-black text-[#F97316]">{formatBRL(effectivePriceCents(product))}</p>
+                      <p className="text-sm font-black text-[#F59E0B]">{formatBRL(effectivePriceCents(product))}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => onAdd(product)}
-                      className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F97316] text-slate-950 shadow-[0_0_12px_rgba(0,165,181,0.7)] transition hover:scale-110"
+                      className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F59E0B] text-slate-950 shadow-[0_0_12px_rgba(0,165,181,0.7)] transition hover:scale-110"
                       aria-label={`Adicionar ${product.name}`}
                     >
                       <Plus className="h-4 w-4 stroke-[3]" />

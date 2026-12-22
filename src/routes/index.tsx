@@ -102,25 +102,25 @@ function FarmaHome() {
   const totalValue = cartTotalCents(cart);
   return (
     <div
-      className="relative min-h-screen overflow-x-hidden bg-[#060A11] pb-28 text-slate-100"
+      className="relative min-h-screen overflow-x-hidden bg-[#0A0B0D] pb-28 text-slate-100"
       style={{
-        backgroundImage: "radial-gradient(rgba(0, 165, 181, 0.16) 1px, transparent 1px)",
+        backgroundImage: "radial-gradient(rgba(245, 158, 11, 0.16) 1px, transparent 1px)",
         backgroundSize: "24px 24px",
       }}
     >
       <div className="pointer-events-none absolute left-1/2 top-0 h-[340px] w-[680px] -translate-x-1/2 transform-gpu rounded-full bg-[#F59E0B]/15 blur-3xl" />
       <div className="pointer-events-none absolute right-0 top-[520px] h-[300px] w-[420px] transform-gpu rounded-full bg-[#D97706]/10 blur-3xl" />
 
-      <header className="relative z-10 border-b border-[#F59E0B]/25 bg-[#080E18]/90 backdrop-blur-md">
+      <header className="relative z-10 border-b border-[#F59E0B]/25 bg-[#0F1115]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#D97706]/50 bg-[#D97706]/15 shadow-[0_0_20px_rgba(217,30,54,0.3)]">
-              <BrandCross className="h-6 w-6 text-[#D97706]" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#D97706]/50 bg-[#D97706]/15 shadow-[0_0_20px_rgba(245, 158, 11,0.3)]">
+              <span className="text-xl font-black text-amber-400">CM</span>
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl font-black tracking-tight text-white sm:text-2xl">
-                  CARBON <span className="text-[#F97316]">MOTORS</span>
+                  CARBON <span className="text-[#F59E0B]">MOTORS</span>
                 </h1>
                 <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
                   ● Showroom Online
@@ -145,13 +145,13 @@ function FarmaHome() {
 
       <main className="relative z-10 mx-auto max-w-5xl px-4 pt-6">
         {data.units.length > 0 && (
-          <div className="mb-5 rounded-2xl border border-[#F59E0B]/30 bg-[#111318]/90 p-4 backdrop-blur-md">
+          <div className="mb-5 rounded-2xl border border-[#F59E0B]/30 bg-[#12141A]/90 p-4 backdrop-blur-md">
             <div className="mb-2.5 flex items-center justify-between">
               <span className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#FBBF24]">
                 <MapPin className="h-4 w-4 text-[#D97706]" />
-                Escolha a Loja / Consultor:
+                Escolha a Loja / Pátio:
               </span>
-              {unit && <span className="text-xs font-medium text-slate-400">{cleanStr(unit.hours)}</span>}
+              {unit && <span className="text-xs font-medium text-slate-400">{(unit.hours || "").replace(/P\?tio/g, "Pátio").replace(/S\?b/g, "Sáb").replace(/\?s /g, "às ").replace(/ \? /g, " — ")}</span>}
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               {data.units.map((u) => {
@@ -163,13 +163,13 @@ function FarmaHome() {
                     onClick={() => setSelectedUnitId(u.id)}
                     className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition ${
                       active
-                        ? "border-[#F97316] bg-[#F59E0B]/20 text-white shadow-[0_0_20px_rgba(0,165,181,0.3)]"
+                        ? "border-[#F59E0B] bg-[#F59E0B]/20 text-white shadow-[0_0_20px_rgba(245, 158, 11,0.3)]"
                         : "border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700"
                     }`}
                   >
                     <div>
-                      <p className="text-sm font-bold">{cleanStr(u.name)}</p>
-                      <p className="text-[11px] text-slate-400">{cleanStr(u.hours)}</p>
+                      <p className="text-sm font-bold">{(u.name || "").replace(/P\?tio/g, "Pátio").replace(/S\?b/g, "Sáb").replace(/\?s /g, "às ").replace(/ \? /g, " — ")}</p>
+                      <p className="text-[11px] text-slate-400">{(u.hours || "").replace(/P\?tio/g, "Pátio").replace(/S\?b/g, "Sáb").replace(/\?s /g, "às ").replace(/ \? /g, " — ")}</p>
                     </div>
                     <span className={`h-2.5 w-2.5 rounded-full ${u.is_open ? "bg-emerald-400 shadow-[0_0_8px_#34d399]" : "bg-rose-500"}`} />
                   </button>
@@ -184,7 +184,7 @@ function FarmaHome() {
             href={rxLink || "#"}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-between rounded-2xl border-2 border-[#F97316] bg-gradient-to-r from-[#F97316] to-[#F97316] p-4 text-slate-950 shadow-[0_0_25px_rgba(0,165,181,0.45)] transition hover:scale-[1.01]"
+            className="flex items-center justify-between rounded-2xl border-2 border-[#F59E0B] bg-gradient-to-r from-[#F59E0B] to-[#F59E0B] py-3 px-4 text-zinc-950 shadow-[0_0_25px_rgba(245, 158, 11,0.45)] transition hover:scale-[1.01]"
           >
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-950/15">
@@ -202,7 +202,7 @@ function FarmaHome() {
             href={consultLink || "#"}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-between rounded-2xl border-2 border-[#FF4D64] bg-gradient-to-r from-[#B81429] to-[#D97706] p-4 text-white shadow-[0_0_25px_rgba(217,30,54,0.45)] transition hover:scale-[1.01]"
+            className="flex items-center justify-between rounded-2xl border-2 border-[#F59E0B] bg-gradient-to-r from-[#18181B] to-[#D97706] py-3 px-4 text-white shadow-[0_0_25px_rgba(245, 158, 11,0.45)] transition hover:scale-[1.01]"
           >
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15">
@@ -226,7 +226,7 @@ function FarmaHome() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar por marca, modelo ou ano (ex: Civic, Compass, S10)..."
-              className="w-full rounded-2xl border border-slate-800 bg-[#111318] py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-[#F97316] focus:outline-none"
+              className="w-full rounded-2xl border border-slate-800 bg-[#12141A] py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-[#F59E0B] focus:outline-none"
             />
           </div>
 
@@ -236,11 +236,11 @@ function FarmaHome() {
               onClick={() => setActiveCat("all")}
               className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition ${
                 activeCat === "all"
-                  ? "bg-[#F59E0B] text-slate-950 shadow-[0_0_15px_rgba(0,165,181,0.5)]"
+                  ? "bg-[#F59E0B] text-slate-950 shadow-[0_0_15px_rgba(245, 158, 11,0.5)]"
                   : "border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700"
               }`}
             >
-              Todos os Produtos
+              Todos os Veículos
             </button>
             {data.categories.map((cat) => (
               <button
@@ -249,7 +249,7 @@ function FarmaHome() {
                 onClick={() => setActiveCat(cat.id)}
                 className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition ${
                   activeCat === cat.id
-                    ? "bg-[#F59E0B] text-slate-950 shadow-[0_0_15px_rgba(0,165,181,0.5)]"
+                    ? "bg-[#F59E0B] text-slate-950 shadow-[0_0_15px_rgba(245, 158, 11,0.5)]"
                     : "border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700"
                 }`}
               >
@@ -266,7 +266,7 @@ function FarmaHome() {
             return (
               <div
                 key={product.id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-slate-800/90 bg-[#111318]/90 p-3.5 transition hover:border-[#F59E0B]/60"
+                className="flex items-center justify-between gap-3 rounded-2xl border border-slate-800/90 bg-[#12141A]/90 p-3.5 transition hover:border-[#F59E0B]/60"
               >
                 <div className="min-w-0 flex-1">
                   {promo && off > 0 && (
@@ -304,12 +304,12 @@ function FarmaHome() {
           <button
             type="button"
             onClick={() => setCheckoutOpen(true)}
-            className="flex w-full items-center justify-between rounded-2xl border border-amber-500/50 bg-gradient-to-r from-[#F59E0B] to-[#F97316] px-5 py-4 text-slate-950 shadow-[0_0_30px_rgba(0,165,181,0.65)] transition hover:scale-[1.01]"
+            className="flex w-full items-center justify-between rounded-2xl border border-amber-500/50 bg-gradient-to-r from-[#F59E0B] to-[#F59E0B] px-5 py-4 text-slate-950 shadow-[0_0_30px_rgba(245, 158, 11,0.65)] transition hover:scale-[1.01]"
           >
             <div className="flex items-center gap-2.5">
               <ShoppingBag className="h-5 w-5 stroke-[2.5]" />
               <span className="rounded-full bg-slate-950/20 px-2.5 py-0.5 text-xs font-black">{totalItems}</span>
-              <span className="text-sm font-black uppercase">Ver Cesta & Pedir</span>
+              <span className="text-sm font-black uppercase">Agendar Test-Drive / Proposta</span>
             </div>
             <span className="text-base font-black">{formatBRL(totalValue)}</span>
           </button>
@@ -317,9 +317,9 @@ function FarmaHome() {
       )}
 
       <Sheet open={checkoutOpen} onOpenChange={setCheckoutOpen}>
-        <SheetContent className="border-slate-800 bg-[#080E18] text-slate-100">
+        <SheetContent className="border-slate-800 bg-[#0F1115] text-slate-100">
           <SheetHeader>
-            <SheetTitle className="text-white">Seu Pedido — {unit?.name}</SheetTitle>
+            <SheetTitle className="text-white">Proposta & Test-Drive — {unit?.name}</SheetTitle>
           </SheetHeader>
           <div className="mt-4 space-y-4">
             <div className="max-h-56 space-y-2 overflow-y-auto pr-1">
@@ -349,7 +349,7 @@ function FarmaHome() {
               </div>
               <div>
                 <label className="mb-1 block text-xs font-bold text-slate-300">Veículo na troca ou observações *</label>
-                <input type="text" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Rua, número, bairro..." className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white" />
+                <input type="text" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Ex: Tenho Onix 2020 na troca / Papanduva" className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white" />
               </div>
               <div>
                 <label className="mb-1 block text-xs font-bold text-slate-300">Forma de Pagamento</label>
@@ -360,7 +360,7 @@ function FarmaHome() {
                       type="button"
                       onClick={() => setPayment(pm)}
                       className={`rounded-xl border py-2 text-xs font-bold ${
-                        payment === pm ? "border-[#F97316] bg-[#F59E0B]/20 text-white" : "border-slate-800 bg-slate-900 text-slate-400"
+                        payment === pm ? "border-[#F59E0B] bg-[#F59E0B]/20 text-white" : "border-slate-800 bg-slate-900 text-slate-400"
                       }`}
                     >
                       {pm}
@@ -379,9 +379,9 @@ function FarmaHome() {
                 type="button"
                 disabled={!address.trim()}
                 onClick={sendOrder}
-                className="w-full rounded-xl bg-[#F59E0B] py-3.5 text-sm font-black uppercase text-slate-950 shadow-[0_0_20px_rgba(0,165,181,0.5)] disabled:opacity-40"
+                className="w-full rounded-xl bg-[#F59E0B] py-3.5 text-sm font-black uppercase text-slate-950 shadow-[0_0_20px_rgba(245, 158, 11,0.5)] disabled:opacity-40"
               >
-                Enviar Pedido no WhatsApp →
+                Enviar Proposta no WhatsApp →
               </button>
             </div>
           </div>
